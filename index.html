@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="CV Interaktif Pro" />
+    <meta
+      property="og:description"
+      content="Platform pembuatan CV profesional dengan template premium dan fitur lengkap"
+    />
+    <meta property="og:image" content="https://mrsoe.my.id/ADMIN/logo.png" />
+    <meta property="og:url" content="https://cv.mrsoe.my.id/" />
+    <meta property="og:type" content="website" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CV Interaktif Pro" />
+    <meta
+      name="twitter:description"
+      content="Platform pembuatan CV profesional dengan template premium dan fitur lengkap"
+    />
+    <meta name="twitter:image" content="https://mrsoe.my.id/ADMIN/logo.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Interaktif Pro</title>
+    <!-- Font Awesome untuk ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+      :root {
+        --primary-color: #0f1e54;
+        --secondary-color: #4361ee;
+        --accent-color: #3a0ca3;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+        --success-color: #28a745;
+        --danger-color: #dc3545;
+        --warning-color: #ffc107;
+        --info-color: #17a2b8;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+        /* Warna teks default */
+        --text-color-primary: #212529;
+        --text-color-secondary: #4361ee;
+        --text-color-accent: #3a0ca3;
+        --text-color-light: #f8f9fa;
+        --text-color-dark: #212529;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: "Open Sans", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: var(--dark-color);
+        min-height: 100vh;
+      }
+      .container {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        min-height: 100vh;
+        position: relative;
+      }
+      .form-panel {
+        width: 35%;
+        background: white;
+        border-right: 1px solid #e0e0e0;
+        padding: 25px;
+        overflow-y: auto;
+        box-shadow: var(--shadow);
+        z-index: 10;
+        transition: var(--transition);
+        height: 100vh;
+        position: sticky;
+        top: 0;
+      }
+      .form-panel h2 {
+        color: var(--primary-color);
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        text-align: center;
+        position: relative;
+        padding-bottom: 15px;
+      }
+      .form-panel h2:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: var(--secondary-color);
+        border-radius: 3px;
+      }
+      .cv-panel {
+        width: 65%;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f0f2f5;
+      }
+      .cv-container {
+        width: 794px;
+        height: 1122px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        background: white;
+        overflow: hidden;
+        border-radius: 8px;
+        position: relative;
+      }
+      .cv-inner {
+        display: flex;
+        height: 100%;
+      }
+      .left,
+      .right {
+        padding: 30px;
+        overflow-y: auto;
+      }
+      .left {
+        width: 35%;
+        background: var(--primary-color);
+        color: white;
+        position: relative;
+        overflow-y: auto;
+      }
+      .left:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 5px;
+        height: 100%;
+        background: var(--secondary-color);
+      }
+      .right {
+        width: 65%;
+        background: white;
+      }
+      .photo {
+        text-align: center;
+        margin-bottom: 25px;
+        position: relative;
+      }
+      .photo img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 5px solid white;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: var(--transition);
+      }
+      .photo img:hover {
+        transform: scale(1.05);
+      }
+      h2,
+      h3 {
+        margin-bottom: 15px;
+        font-family: "Montserrat", sans-serif;
+      }
+      h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--text-color-primary);
+        margin-bottom: 5px;
+      }
+      h3 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-color-secondary);
+        position: relative;
+        padding-bottom: 10px;
+      }
+      h3:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: var(--text-color-secondary);
+      }
+      .section {
+        margin-bottom: 25px;
+      }
+      .section-title {
+        background: var(--primary-color);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 15px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: var(--shadow);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: var(--transition);
+        background-color: #fff;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+      }
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      .editable {
+        white-space: pre-wrap;
+        line-height: 1.6;
+      }
+      .hobi-icon {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 15px;
+        margin-bottom: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 12px;
+        border-radius: 20px;
+        transition: var(--transition);
+      }
+      .hobi-icon:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+      .hobi-icon img {
+        width: 24px;
+        margin-right: 8px;
+      }
+      .dynamic-list > div {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        align-items: center;
+      }
+      .dynamic-list input {
+        flex: 1;
+      }
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+      }
+      .btn i {
+        margin-right: 8px;
+      }
+      .btn-primary {
+        background: var(--secondary-color);
+        color: white;
+      }
+      .btn-primary:hover {
+        background: var(--accent-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      .btn-success {
+        background: var(--success-color);
+        color: white;
+      }
+      .btn-success:hover {
+        background: #218838;
+      }
+      .btn-danger {
+        background: var(--danger-color);
+        color: white;
+      }
+      .btn-danger:hover {
+        background: #c82333;
+      }
+      .btn-info {
+        background: var(--info-color);
+        color: white;
+      }
+      .btn-info:hover {
+        background: #138496;
+      }
+      .btn-warning {
+        background: var(--warning-color);
+        color: var(--dark-color);
+      }
+      .btn-warning:hover {
+        background: #e0a800;
+      }
+      .btn-block {
+        display: block;
+        width: 100%;
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+      }
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .btn-group .btn {
+        flex: 1;
+      }
+      .dynamic-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .dynamic-item {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+      }
+      .dynamic-item input {
+        flex: 1;
+        min-width: 150px;
+      }
+      .remove-item {
+        background-color: var(--danger-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .remove-item:hover {
+        background-color: #bd2130;
+        transform: rotate(90deg);
+      }
+      .add-btn {
+        margin-top: 10px;
+      }
+      .pengalaman-item {
+        color: var(--text-color-secondary);
+        margin-bottom: 5px;
+        padding: 5px 0;
+      }
+      .pengalaman-item strong {
+        color: var(--text-color-secondary);
+      }
+      .pengalaman-item small {
+        display: block;
+        margin-top: 5px;
+        color: var(--text-color-secondary);
+      }
+      .template-selector {
+        margin-bottom: 20px;
+      }
+      .template-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+      /* Custom scrollbar untuk template options */
+      .template-options::-webkit-scrollbar {
+        width: 8px;
+      }
+      .template-options::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+      .template-options::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+      }
+      .template-options::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+      .template-option {
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        background: white;
+      }
+      .template-option:hover {
+        border-color: var(--secondary-color);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .template-option.active {
+        border-color: var(--secondary-color);
+        background: rgba(67, 97, 238, 0.1);
+      }
+      .template-preview {
+        height: 80px;
+        background: #f8f9fa;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+      .template-name {
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+      .divider {
+        height: 1px;
+        background: #e9ecef;
+        margin: 25px 0;
+      }
+      .form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.2rem;
+      }
+      .logo i {
+        margin-right: 8px;
+        color: var(--secondary-color);
+      }
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 6px;
+        color: white;
+        font-weight: 500;
+        box-shadow: var(--shadow);
+        z-index: 1000;
+        transform: translateX(150%);
+        transition: transform 0.3s ease;
+        display: flex;
+        align-items: center;
+      }
+      .notification.show {
+        transform: translateX(0);
+      }
+      .notification i {
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+      .notification.success {
+        background: var(--success-color);
+      }
+      .notification.error {
+        background: var(--danger-color);
+      }
+      .notification.info {
+        background: var(--info-color);
+      }
+      .notification.warning {
+        background: var(--warning-color);
+        color: var(--dark-color);
+      }
+      .progress-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        z-index: 1001;
+      }
+      .progress-bar {
+        height: 100%;
+        background: var(--secondary-color);
+        width: 0;
+        transition: width 0.3s ease;
+      }
+      .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1002;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+      }
+      .loading-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .tooltip {
+        position: relative;
+        display: inline-block;
+      }
+      .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 200px;
+        background-color: var(--dark-color);
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 8px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -100px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 0.85rem;
+      }
+      .tooltip:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+      }
+      .form-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 30px;
+      }
+      .language-selector {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+      }
+      .language-selector select {
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        background: white;
+      }
+      /* Template Styles */
+      .template-default .left {
+        background: var(--primary-color);
+      }
+      .template-default .section-title {
+        background: var(--primary-color);
+      }
+      .template-putih .left {
+        background: #f8f9fa;
+        color: var(--dark-color);
+      }
+      .template-putih .section-title {
+        background: #6c757d;
+      }
+      .template-gelap .cv-container {
+        background: #212529;
+      }
+      .template-gelap .left {
+        background: #343a40;
+      }
+      .template-gelap .right {
+        background: #212529;
+        color: #f8f9fa;
+      }
+      .template-gelap .section-title {
+        background: #6c757d;
+      }
+      .template-merah .left {
+        background: #b71c1c;
+      }
+      .template-merah .section-title {
+        background: #b71c1c;
+      }
+      .template-hijau .left {
+        background: #2e7d32;
+      }
+      .template-hijau .section-title {
+        background: #2e7d32;
+      }
+      .template-modern .left {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      }
+      .template-modern .section-title {
+        background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      }
+      .template-kreatif .left {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      .template-kreatif .section-title {
+        background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+      }
+      .template-minimalis .left {
+        background: #ffffff;
+        color: var(--dark-color);
+        border-right: 1px solid #e9ecef;
+      }
+      .template-minimalis .section-title {
+        background: #e9ecef;
+        color: var(--dark-color);
+      }
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .form-panel {
+          width: 40%;
+        }
+        .cv-panel {
+          width: 60%;
+        }
+      }
+      @media (max-width: 992px) {
+        .container {
+          flex-direction: column;
+        }
+        .form-panel,
+        .cv-panel {
+          width: 100%;
+        }
+        .form-panel {
+          height: auto;
+          position: relative;
+        }
+        .cv-container {
+          width: 100%;
+          height: auto;
+          min-height: 500px;
+        }
+        .cv-inner {
+          flex-direction: column;
+        }
+        .left,
+        .right {
+          width: 100%;
+        }
+        .template-options {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .template-options {
+          grid-template-columns: 1fr;
+          max-height: 250px;
+        }
+      }
+      @media (max-width: 576px) {
+        .form-panel {
+          padding: 15px;
+        }
+        .cv-panel {
+          padding: 10px;
+        }
+        .left,
+        .right {
+          padding: 20px;
+        }
+        .template-options {
+          grid-template-columns: 1fr;
+        }
+        .btn-group {
+          flex-direction: column;
+        }
+      }
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+      }
+      /* Print Styles */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        .cv-container,
+        .cv-container * {
+          visibility: visible;
+        }
+        .cv-container {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          box-shadow: none;
+        }
+      }
+      /* Drag and Drop Styles */
+      .drag-area {
+        border: 2px dashed #ccc;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        background: #f8f9fa;
+      }
+      .drag-area.active {
+        border-color: var(--secondary-color);
+        background: rgba(67, 97, 238, 0.1);
+      }
+      .drag-area i {
+        font-size: 2rem;
+        color: #ccc;
+        margin-bottom: 10px;
+      }
+      .drag-area.active i {
+        color: var(--secondary-color);
+      }
+      .drag-area p {
+        margin: 0;
+        color: #6c757d;
+      }
+      .drag-area.active p {
+        color: var(--secondary-color);
+      }
+      /* Auto-save indicator */
+      .auto-save-indicator {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(40, 167, 69, 0.9);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .auto-save-indicator.show {
+        opacity: 1;
+      }
+      /* Skill bars */
+      .skill-bar {
+        margin-bottom: 12px;
+      }
+      .skill-name {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+      }
+      .skill-progress {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .skill-level {
+        height: 100%;
+        background: white;
+        border-radius: 3px;
+        transition: width 1s ease;
+      }
+      /* Timeline styles */
+      .timeline {
+        position: relative;
+        margin-left: 20px;
+        padding-right: 10px;
+      }
+      .timeline:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+      .timeline-item {
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 18px;
+      }
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+      .timeline-item:before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: -6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: white;
+        border: 2px solid var(--text-color-secondary);
+      }
+      .timeline-date {
+        font-weight: 600;
+        color: var(--text-color-secondary);
+        margin-bottom: 4px;
+        font-size: 0.85rem;
+      }
+      .timeline-title {
+        font-weight: 600;
+        margin-bottom: 4px;
+        font-size: 0.95rem;
+      }
+      .timeline-subtitle {
+        font-style: italic;
+        margin-bottom: 4px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+      }
+      .timeline-content {
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+      /* Social links */
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .social-link {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 12px;
+        border-radius: 20px;
+        transition: var(--transition);
+        text-decoration: none;
+        color: white;
+        font-size: 0.9rem;
+      }
+      .social-link:hover {
+        background: var(--text-color-secondary);
+        transform: translateY(-3px);
+      }
+      .social-link i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+      }
+      .social-username {
+        font-weight: 500;
+      }
+      /* Contact info */
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.9rem;
+      }
+      .contact-item i {
+        margin-right: 10px;
+        width: 20px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+      /* Language specific styles */
+      .lang-id .form-panel h2:after {
+        background: var(--secondary-color);
+      }
+      .lang-en .form-panel h2:after {
+        background: var(--info-color);
+      }
+      /* Scroll indicator for template options */
+      .scroll-indicator {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .scroll-indicator i {
+        margin: 0 5px;
+        animation: bounce 1.5s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+      /* Social Media Form Styles */
+      .social-media-form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .social-input-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .social-input-group label {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+      .social-input-group label i {
+        margin-right: 8px;
+        width: 20px;
+        text-align: center;
+      }
+      .social-input-group input {
+        margin-bottom: 0;
+      }
+      /* Contact Form Styles */
+      .contact-form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .contact-input-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .contact-input-group label {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+      .contact-input-group label i {
+        margin-right: 8px;
+        width: 20px;
+        text-align: center;
+      }
+      .contact-input-group input {
+        margin-bottom: 0;
+      }
+      .contact-input-group.full-width {
+        grid-column: span 2;
+      }
+      /* Professional Summary Styles */
+      .professional-summary {
+        margin-top: 15px;
+        margin-bottom: 10px;
+        padding: 15px;
+        background: rgba(67, 97, 238, 0.05);
+        border-left: 4px solid var(--text-color-secondary);
+        border-radius: 4px;
+        font-style: italic;
+        line-height: 1.6;
+        color: #555;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+      /* Custom scrollbar untuk professional summary */
+      .professional-summary::-webkit-scrollbar {
+        width: 6px;
+      }
+      .professional-summary::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 3px;
+      }
+      .professional-summary::-webkit-scrollbar-thumb {
+        background: rgba(67, 97, 238, 0.3);
+        border-radius: 3px;
+      }
+      .professional-summary::-webkit-scrollbar-thumb:hover {
+        background: rgba(67, 97, 238, 0.5);
+      }
+      /* Skills container - diubah agar tampil full tanpa batas */
+      #kemampuanContainer {
+        padding-right: 10px;
+      }
+      /* Soft skills container - diubah agar tampil full tanpa batas */
+      #softskillContainer {
+        padding-right: 10px;
+      }
+      /* Hobbies container - diubah agar tampil full tanpa batas */
+      #hobi {
+        padding-right: 10px;
+      }
+      /* Data pribadi container with scroll */
+      .data-pribadi-container {
+        max-height: 150px;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+      /* Custom scrollbar untuk data pribadi container */
+      .data-pribadi-container::-webkit-scrollbar {
+        width: 6px;
+      }
+      .data-pribadi-container::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
+      .data-pribadi-container::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+      }
+      .data-pribadi-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      @media (max-width: 768px) {
+        .social-media-form,
+        .contact-form {
+          grid-template-columns: 1fr;
+        }
+        .contact-input-group.full-width {
+          grid-column: span 1;
+        }
+      }
+      /* Color Picker Styles */
+      .color-selector {
+        margin-bottom: 20px;
+      }
+      .color-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .color-option {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .color-option label {
+        font-size: 0.9rem;
+        margin-bottom: 0;
+        font-weight: 500;
+      }
+      .color-input-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .color-input {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 0;
+        background: none;
+      }
+      .color-text {
+        flex: 1;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.9rem;
+      }
+      .color-presets {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .color-preset {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 1px solid #ddd;
+        transition: transform 0.2s;
+      }
+      .color-preset:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+    </div>
+    <div class="notification" id="notification">
+      <i class="fas fa-check-circle"></i>
+      <span id="notificationText">Notifikasi</span>
+    </div>
+    <div class="language-selector">
+      <select id="languageSelect" onchange="changeLanguage()">
+        <option value="id">Bahasa Indonesia</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="container">
+      <div class="form-panel">
+        <div class="form-header">
+          <div class="logo">
+            <i class="fas fa-file-alt"></i>
+            <span id="appTitle">CV Interaktif Pro</span>
+          </div>
+        </div>
+        <div class="template-selector">
+          <label id="templateLabel">Pilih Template</label>
+          <div class="template-options" id="templateOptions">
+            <div
+              class="template-option active"
+              data-template="default"
+              onclick="selectTemplate('default')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(to right, #0f1e54 35%, white 35%);
+                "
+              ></div>
+              <div class="template-name" id="templateDefault">Biru Klasik</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="putih"
+              onclick="selectTemplate('putih')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(to right, #f8f9fa 35%, white 35%);
+                "
+              ></div>
+              <div class="template-name" id="templateWhite">
+                Putih Minimalis
+              </div>
+            </div>
+            <div
+              class="template-option"
+              data-template="gelap"
+              onclick="selectTemplate('gelap')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(
+                    to right,
+                    #212529 35%,
+                    #343a40 35%
+                  );
+                "
+              ></div>
+              <div class="template-name" id="templateDark">Gelap Elegan</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="merah"
+              onclick="selectTemplate('merah')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(to right, #b71c1c 35%, white 35%);
+                "
+              ></div>
+              <div class="template-name" id="templateRed">Merah Cerah</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="hijau"
+              onclick="selectTemplate('hijau')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(to right, #2e7d32 35%, white 35%);
+                "
+              ></div>
+              <div class="template-name" id="templateGreen">Hijau Pastel</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="modern"
+              onclick="selectTemplate('modern')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+                "
+              ></div>
+              <div class="template-name" id="templateModern">Modern</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="kreatif"
+              onclick="selectTemplate('kreatif')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                "
+              ></div>
+              <div class="template-name" id="templateCreative">Kreatif</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="minimalis"
+              onclick="selectTemplate('minimalis')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(
+                    to right,
+                    #ffffff 35%,
+                    #f8f9fa 35%
+                  );
+                "
+              ></div>
+              <div class="template-name" id="templateMinimalist">Minimalis</div>
+            </div>
+          </div>
+          <div class="scroll-indicator" id="scrollIndicator">
+            <i class="fas fa-chevron-down"></i>
+            <span id="scrollText">Scroll untuk melihat lebih banyak</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <!-- Color Selector -->
+        <div class="color-selector">
+          <label id="colorLabel">Pengaturan Warna Teks</label>
+          <div class="color-options">
+            <div class="color-option">
+              <label id="primaryColorLabel">Warna Nama Utama</label>
+              <div class="color-input-group">
+                <input
+                  type="color"
+                  id="primaryColor"
+                  class="color-input"
+                  value="#212529"
+                />
+                <input
+                  type="text"
+                  id="primaryColorText"
+                  class="color-text"
+                  value="#212529"
+                />
+              </div>
+              <div class="color-presets">
+                <div
+                  class="color-preset"
+                  style="background: #212529"
+                  onclick="setColorPreset('primaryColor', '#212529')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #0f1e54"
+                  onclick="setColorPreset('primaryColor', '#0f1e54')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #4361ee"
+                  onclick="setColorPreset('primaryColor', '#4361ee')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #3a0ca3"
+                  onclick="setColorPreset('primaryColor', '#3a0ca3')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #b71c1c"
+                  onclick="setColorPreset('primaryColor', '#b71c1c')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #2e7d32"
+                  onclick="setColorPreset('primaryColor', '#2e7d32')"
+                ></div>
+              </div>
+            </div>
+            <div class="color-option">
+              <label id="secondaryColorLabel">Warna Judul & Aksen</label>
+              <div class="color-input-group">
+                <input
+                  type="color"
+                  id="secondaryColor"
+                  class="color-input"
+                  value="#4361ee"
+                />
+                <input
+                  type="text"
+                  id="secondaryColorText"
+                  class="color-text"
+                  value="#4361ee"
+                />
+              </div>
+              <div class="color-presets">
+                <div
+                  class="color-preset"
+                  style="background: #4361ee"
+                  onclick="setColorPreset('secondaryColor', '#4361ee')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #3a0ca3"
+                  onclick="setColorPreset('secondaryColor', '#3a0ca3')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #f72585"
+                  onclick="setColorPreset('secondaryColor', '#f72585')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #7209b7"
+                  onclick="setColorPreset('secondaryColor', '#7209b7')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #560bad"
+                  onclick="setColorPreset('secondaryColor', '#560bad')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #480ca8"
+                  onclick="setColorPreset('secondaryColor', '#480ca8')"
+                ></div>
+              </div>
+            </div>
+            <div class="color-option">
+              <label id="accentColorLabel">Warna Aksen Tambahan</label>
+              <div class="color-input-group">
+                <input
+                  type="color"
+                  id="accentColor"
+                  class="color-input"
+                  value="#3a0ca3"
+                />
+                <input
+                  type="text"
+                  id="accentColorText"
+                  class="color-text"
+                  value="#3a0ca3"
+                />
+              </div>
+              <div class="color-presets">
+                <div
+                  class="color-preset"
+                  style="background: #3a0ca3"
+                  onclick="setColorPreset('accentColor', '#3a0ca3')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #4361ee"
+                  onclick="setColorPreset('accentColor', '#4361ee')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #4cc9f0"
+                  onclick="setColorPreset('accentColor', '#4cc9f0')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #4361ee"
+                  onclick="setColorPreset('accentColor', '#4361ee')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #3f37c9"
+                  onclick="setColorPreset('accentColor', '#3f37c9')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #480ca8"
+                  onclick="setColorPreset('accentColor', '#480ca8')"
+                ></div>
+              </div>
+            </div>
+            <div class="color-option">
+              <label id="lightColorLabel">Warna Teks Terang</label>
+              <div class="color-input-group">
+                <input
+                  type="color"
+                  id="lightColor"
+                  class="color-input"
+                  value="#f8f9fa"
+                />
+                <input
+                  type="text"
+                  id="lightColorText"
+                  class="color-text"
+                  value="#f8f9fa"
+                />
+              </div>
+              <div class="color-presets">
+                <div
+                  class="color-preset"
+                  style="background: #f8f9fa"
+                  onclick="setColorPreset('lightColor', '#f8f9fa')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #ffffff"
+                  onclick="setColorPreset('lightColor', '#ffffff')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #e9ecef"
+                  onclick="setColorPreset('lightColor', '#e9ecef')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #dee2e6"
+                  onclick="setColorPreset('lightColor', '#dee2e6')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #ced4da"
+                  onclick="setColorPreset('lightColor', '#ced4da')"
+                ></div>
+                <div
+                  class="color-preset"
+                  style="background: #adb5bd"
+                  onclick="setColorPreset('lightColor', '#adb5bd')"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-group">
+          <label id="photoLabel">Foto Profil</label>
+          <div class="drag-area" id="dragArea">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p id="dragText">
+              Seret & lepas foto di sini atau klik untuk mengunggah
+            </p>
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inputNama" id="namaLabel">Nama</label>
+          <input
+            type="text"
+            id="inputNama"
+            placeholder="Nama Dengan Title jika ada"
+          />
+        </div>
+        <div class="form-group">
+          <label for="inputProfesi" id="profesiLabel">Profesi/Jabatan</label>
+          <input
+            type="text"
+            id="inputProfesi"
+            placeholder="Contoh: Software Engineer"
+          />
+        </div>
+        <div class="form-group">
+          <label for="inputRingkasan" id="ringkasanLabel"
+            >Ringkasan Profesional</label
+          >
+          <textarea
+            id="inputRingkasan"
+            placeholder="Jelaskan secara singkat pengalaman, keahlian, dan tujuan karir Anda (maksimal 3-4 kalimat)"
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label id="kontakLabel">Kontak</label>
+          <div class="contact-form">
+            <div class="contact-input-group">
+              <label for="inputEmail">
+                <i class="fas fa-envelope"></i> Email
+              </label>
+              <input
+                type="email"
+                id="inputEmail"
+                placeholder="email@example.com"
+              />
+            </div>
+            <div class="contact-input-group">
+              <label for="inputTelepon">
+                <i class="fas fa-phone"></i> Telepon
+              </label>
+              <input
+                type="tel"
+                id="inputTelepon"
+                placeholder="+62 812-3456-7890"
+              />
+            </div>
+            <div class="contact-input-group">
+              <label for="inputAlamat">
+                <i class="fas fa-map-marker-alt"></i> Alamat
+              </label>
+              <input
+                type="text"
+                id="inputAlamat"
+                placeholder="Jl. Contoh No. 123"
+              />
+            </div>
+            <div class="contact-input-group">
+              <label for="inputKota"> <i class="fas fa-city"></i> Kota </label>
+              <input type="text" id="inputKota" placeholder="Jakarta" />
+            </div>
+            <div class="contact-input-group full-width">
+              <label for="inputKontakLain">
+                <i class="fas fa-info-circle"></i> Kontak Lainnya
+              </label>
+              <input
+                type="text"
+                id="inputKontakLain"
+                placeholder="Informasi kontak tambahan"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label id="mediaSosialLabel">Media Sosial</label>
+          <div class="social-media-form">
+            <div class="social-input-group">
+              <label for="inputLinkedIn">
+                <i class="fab fa-linkedin"></i> LinkedIn
+              </label>
+              <input
+                type="text"
+                id="inputLinkedIn"
+                placeholder="username LinkedIn"
+              />
+            </div>
+            <div class="social-input-group">
+              <label for="inputGitHub">
+                <i class="fab fa-github"></i> GitHub
+              </label>
+              <input
+                type="text"
+                id="inputGitHub"
+                placeholder="username GitHub"
+              />
+            </div>
+            <div class="social-input-group">
+              <label for="inputInstagram">
+                <i class="fab fa-instagram"></i> Instagram
+              </label>
+              <input
+                type="text"
+                id="inputInstagram"
+                placeholder="username Instagram"
+              />
+            </div>
+            <div class="social-input-group">
+              <label for="inputTwitter">
+                <i class="fab fa-twitter"></i> Twitter
+              </label>
+              <input
+                type="text"
+                id="inputTwitter"
+                placeholder="username Twitter"
+              />
+            </div>
+            <div class="social-input-group">
+              <label for="inputFacebook">
+                <i class="fab fa-facebook"></i> Facebook
+              </label>
+              <input
+                type="text"
+                id="inputFacebook"
+                placeholder="username Facebook"
+              />
+            </div>
+            <div class="social-input-group">
+              <label for="inputWebsite">
+                <i class="fas fa-globe"></i> Website
+              </label>
+              <input type="text" id="inputWebsite" placeholder="URL website" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label id="dataPribadiLabel">Data Pribadi</label>
+          <textarea
+            id="inputPribadi"
+            placeholder="Bisa Isi disini sekaligus, gunakan enter untuk setiap data"
+          ></textarea>
+          <label for="inputPribadi1" id="namaLengkapLabel">Nama Lengkap</label>
+          <input
+            type="text"
+            id="inputPribadi1"
+            placeholder="Isi Nama Lengkap"
+          />
+          <label for="inputPribadi2" id="ttlLabel">Tempat, Tanggal Lahir</label>
+          <input
+            type="text"
+            id="inputPribadi2"
+            placeholder="Medan, XX Januari XXXX"
+          />
+          <label for="inputPribadi3" id="jkLabel">Jenis Kelamin</label>
+          <select id="inputPribadi3">
+            <option value="">Pilih Jenis Kelamin</option>
+            <option value="Laki-Laki">Laki-Laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+          <label for="inputPribadi4" id="statusLabel">Status</label>
+          <select id="inputPribadi4">
+            <option value="">Pilih Status</option>
+            <option value="Lajang">Lajang</option>
+            <option value="Menikah">Menikah</option>
+            <option value="Belum Menikah">Belum Menikah</option>
+            <option value="Duda">Duda</option>
+            <option value="Janda">Janda</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="keahlianLabel">Keahlian</label>
+          <div class="dynamic-list dynamic-container" id="keahlianList"></div>
+          <button
+            class="btn btn-primary add-btn"
+            onclick="tambahItemKeahlian()"
+          >
+            <i class="fas fa-plus"></i>
+            <span id="tambahKeahlian">Tambah Keahlian</span>
+          </button>
+        </div>
+        <div class="form-group">
+          <label id="softSkillLabel">Soft Skills</label>
+          <div class="dynamic-list dynamic-container" id="softskillList"></div>
+          <button
+            class="btn btn-primary add-btn"
+            onclick="tambahItem('softskillList', ['Contoh: Terampil dan mampu untuk Memotivasi.'])"
+          >
+            <i class="fas fa-plus"></i>
+            <span id="tambahSoftSkill">Tambah Soft Skills</span>
+          </button>
+        </div>
+        <div class="form-group">
+          <label id="pendidikanLabel">Pendidikan</label>
+          <div class="dynamic-list dynamic-container" id="pendidikanList"></div>
+          <button
+            class="btn btn-primary add-btn"
+            onclick="tambahItem('pendidikanList', ['Contoh: 2016 - UNIVERSITAS POTENSI UTAMA'])"
+          >
+            <i class="fas fa-plus"></i>
+            <span id="tambahPendidikan">Tambah Pendidikan</span>
+          </button>
+        </div>
+        <div class="form-group">
+          <label id="pengalamanLabel">Pengalaman</label>
+          <div class="dynamic-list dynamic-container" id="pengalamanList"></div>
+          <button
+            class="btn btn-primary add-btn"
+            onclick="tambahItem('pengalamanList', ['Nama Perusahaan', 'Jabatan', 'Jobdesk'], 'pengalaman')"
+          >
+            <i class="fas fa-plus"></i>
+            <span id="tambahPengalaman">Tambah Pengalaman</span>
+          </button>
+        </div>
+        <div class="form-group">
+          <label id="hobiLabel">Hobi</label>
+          <div class="dynamic-list dynamic-container" id="hobiList"></div>
+          <button
+            class="btn btn-primary add-btn"
+            onclick="tambahItem('hobiList', ['Contoh: Futsal, Renang, Dll'])"
+          >
+            <i class="fas fa-plus"></i> <span id="tambahHobi">Tambah Hobi</span>
+          </button>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-success btn-block" onclick="updateCV()">
+            <i class="fas fa-sync-alt"></i>
+            <span id="perbaruiCV">Perbarui CV</span>
+          </button>
+          <div class="btn-group">
+            <button class="btn btn-info" onclick="downloadPDF()">
+              <i class="fas fa-file-pdf"></i> <span id="downloadPDF">PDF</span>
+            </button>
+            <button class="btn btn-warning" onclick="printCV()">
+              <i class="fas fa-print"></i> <span id="cetakCV">Cetak</span>
+            </button>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-danger" onclick="resetData()">
+              <i class="fas fa-trash-alt"></i> <span id="resetData">Reset</span>
+            </button>
+            <button
+              class="btn btn-secondary"
+              id="undoButton"
+              style="display: none"
+              onclick="undoReset()"
+            >
+              <i class="fas fa-undo"></i> <span id="undoReset">Undo</span>
+            </button>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="exportData()">
+            <i class="fas fa-file-export"></i>
+            <span id="exportData">Export Data</span>
+          </button>
+          <button
+            class="btn btn-primary btn-block"
+            onclick="document.getElementById('importData').click()"
+          >
+            <i class="fas fa-file-import"></i>
+            <span id="importDataLabel">Import Data</span>
+          </button>
+          <input
+            type="file"
+            id="importData"
+            accept=".json"
+            style="display: none"
+            onchange="importData(event)"
+          />
+        </div>
+        <div class="auto-save-indicator" id="autoSaveIndicator">
+          <i class="fas fa-check"></i>
+          <span id="autoSaveText">Tersimpan otomatis</span>
+        </div>
+      </div>
+      <div class="cv-panel">
+        <div class="cv-container template-default" id="cvPanel">
+          <div class="cv-inner" id="cvContent">
+            <div class="left">
+              <div class="photo">
+                <img
+                  id="fotoProfil"
+                  src="https://api.dicebear.com/9.x/pixel-art/svg"
+                  alt="Foto Profil"
+                />
+              </div>
+              <div class="section">
+                <h3 id="kontakTitle">Kontak</h3>
+                <div class="contact-info" id="contactInfo">
+                  <!-- Contact info will be dynamically added here -->
+                </div>
+                <div class="social-links" id="socialLinks">
+                  <!-- Social media links will be dynamically added here -->
+                </div>
+              </div>
+              <div class="section">
+                <h3 id="dataPribadiTitle">Data Pribadi</h3>
+                <div class="data-pribadi-container" id="dataPribadiContainer">
+                  <p class="editable" id="dataPribadi"></p>
+                  <p class="editable" id="dataPribadi1"></p>
+                  <p class="editable" id="dataPribadi2"></p>
+                  <p class="editable" id="dataPribadi3"></p>
+                  <p class="editable" id="dataPribadi4"></p>
+                </div>
+              </div>
+              <div class="section">
+                <h3 id="keahlianTitle">Keahlian</h3>
+                <div id="kemampuanContainer"></div>
+              </div>
+              <div class="section">
+                <h3 id="softSkillTitle">Soft Skills</h3>
+                <div id="softskillContainer"></div>
+              </div>
+            </div>
+            <div class="right">
+              <div class="section">
+                <h2 class="editable" id="nama">NAMA ANDA</h2>
+                <p class="editable" id="profesi">Profesi Anda</p>
+                <div class="professional-summary" id="ringkasanProfesi">
+                  <!-- Professional summary will be dynamically added here -->
+                </div>
+              </div>
+              <div class="section">
+                <div class="section-title" id="pendidikanTitle">Pendidikan</div>
+                <div class="timeline" id="pendidikanContainer"></div>
+              </div>
+              <div class="section">
+                <div class="section-title" id="pengalamanTitle">
+                  Pengalaman Kerja
+                </div>
+                <div class="timeline" id="pengalamanContainer"></div>
+              </div>
+              <div class="section">
+                <div class="section-title" id="hobiTitle">Hobi</div>
+                <div id="hobi"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Global variables
+      let currentLanguage = "id";
+      let isDataChanged = false;
+      let previousData = null;
+      let autoSaveTimer = null;
+      let currentTemplate = "default";
+      // Language translations
+      const translations = {
+        id: {
+          appTitle: "CV Interaktif Pro",
+          templateLabel: "Pilih Template",
+          templateDefault: "Biru Klasik",
+          templateWhite: "Putih Minimalis",
+          templateDark: "Gelap Elegan",
+          templateRed: "Merah Cerah",
+          templateGreen: "Hijau Pastel",
+          templateModern: "Modern",
+          templateCreative: "Kreatif",
+          templateMinimalist: "Minimalis",
+          photoLabel: "Foto Profil",
+          dragText: "Seret & lepas foto di sini atau klik untuk mengunggah",
+          namaLabel: "Nama",
+          profesiLabel: "Profesi/Jabatan",
+          ringkasanLabel: "Ringkasan Profesional",
+          kontakLabel: "Kontak",
+          mediaSosialLabel: "Media Sosial",
+          dataPribadiLabel: "Data Pribadi",
+          namaLengkapLabel: "Nama Lengkap",
+          ttlLabel: "Tempat, Tanggal Lahir",
+          jkLabel: "Jenis Kelamin",
+          statusLabel: "Status",
+          keahlianLabel: "Keahlian",
+          softSkillLabel: "Soft Skills",
+          pendidikanLabel: "Pendidikan",
+          pengalamanLabel: "Pengalaman",
+          hobiLabel: "Hobi",
+          tambahSoftSkill: "Tambah Soft Skills",
+          tambahPendidikan: "Tambah Pendidikan",
+          tambahPengalaman: "Tambah Pengalaman",
+          tambahHobi: "Tambah Hobi",
+          tambahKeahlian: "Tambah Keahlian",
+          perbaruiCV: "Perbarui CV",
+          downloadPDF: "PDF",
+          cetakCV: "Cetak",
+          resetData: "Reset",
+          undoReset: "Undo",
+          exportData: "Export Data",
+          importDataLabel: "Import Data",
+          autoSaveText: "Tersimpan otomatis",
+          kontakTitle: "Kontak",
+          dataPribadiTitle: "Data Pribadi",
+          keahlianTitle: "Keahlian",
+          softSkillTitle: "Soft Skills",
+          pendidikanTitle: "Pendidikan",
+          pengalamanTitle: "Pengalaman Kerja",
+          hobiTitle: "Hobi",
+          notificationSuccess: "Data berhasil diperbarui!",
+          notificationReset: "Data berhasil direset!",
+          notificationUndo: "Data berhasil dipulihkan!",
+          notificationExport: "Data berhasil diekspor!",
+          notificationImport: "Data berhasil diimpor!",
+          confirmReset: "Yakin ingin menghapus semua data CV?",
+          confirmLeave:
+            "Anda memiliki data yang belum disimpan. Apakah Anda yakin ingin meninggalkan halaman ini?",
+          scrollText: "Scroll untuk melihat lebih banyak",
+          emailPlaceholder: "email@example.com",
+          teleponPlaceholder: "+62 812-3456-7890",
+          alamatPlaceholder: "Jl. Contoh No. 123",
+          kotaPlaceholder: "Jakarta",
+          kontakLainPlaceholder: "Informasi kontak tambahan",
+          ringkasanPlaceholder:
+            "Jelaskan secara singkat pengalaman, keahlian, dan tujuan karir Anda (maksimal 3-4 kalimat)",
+          // Color picker translations
+          colorLabel: "Pengaturan Warna Teks",
+          primaryColorLabel: "Warna Nama Utama",
+          secondaryColorLabel: "Warna Judul & Aksen",
+          accentColorLabel: "Warna Aksen Tambahan",
+          lightColorLabel: "Warna Teks Terang",
+          // Dynamic placeholders
+          skillPlaceholder: "Nama keahlian",
+          skillPercentPlaceholder: "%",
+          softSkillPlaceholder: "Contoh: Komunikasi",
+          educationPlaceholder: "Contoh: 2016 - Universitas Indonesia",
+          experienceCompanyPlaceholder: "Nama Perusahaan",
+          experiencePositionPlaceholder: "Jabatan",
+          experienceDescriptionPlaceholder: "Deskripsi Pekerjaan",
+          hobbyPlaceholder: "Contoh: Membaca, Bersepeda",
+        },
+        en: {
+          appTitle: "Interactive CV Pro",
+          templateLabel: "Choose Template",
+          templateDefault: "Classic Blue",
+          templateWhite: "Minimalist White",
+          templateDark: "Elegant Dark",
+          templateRed: "Bright Red",
+          templateGreen: "Pastel Green",
+          templateModern: "Modern",
+          templateCreative: "Creative",
+          templateMinimalist: "Minimalist",
+          photoLabel: "Profile Photo",
+          dragText: "Drag & drop photo here or click to upload",
+          namaLabel: "Name",
+          profesiLabel: "Profession/Title",
+          ringkasanLabel: "Professional Summary",
+          kontakLabel: "Contact",
+          mediaSosialLabel: "Social Media",
+          dataPribadiLabel: "Personal Data",
+          namaLengkapLabel: "Full Name",
+          ttlLabel: "Place, Date of Birth",
+          jkLabel: "Gender",
+          statusLabel: "Status",
+          keahlianLabel: "Skills",
+          softSkillLabel: "Soft Skills",
+          pendidikanLabel: "Education",
+          pengalamanLabel: "Experience",
+          hobiLabel: "Hobbies",
+          tambahSoftSkill: "Add Soft Skills",
+          tambahPendidikan: "Add Education",
+          tambahPengalaman: "Add Experience",
+          tambahHobi: "Add Hobby",
+          tambahKeahlian: "Add Skill",
+          perbaruiCV: "Update CV",
+          downloadPDF: "PDF",
+          cetakCV: "Print",
+          resetData: "Reset",
+          undoReset: "Undo",
+          exportData: "Export Data",
+          importDataLabel: "Import Data",
+          autoSaveText: "Auto-saved",
+          kontakTitle: "Contact",
+          dataPribadiTitle: "Personal Data",
+          keahlianTitle: "Skills",
+          softSkillTitle: "Soft Skills",
+          pendidikanTitle: "Education",
+          pengalamanTitle: "Work Experience",
+          hobiTitle: "Hobbies",
+          notificationSuccess: "Data updated successfully!",
+          notificationReset: "Data reset successfully!",
+          notificationUndo: "Data restored successfully!",
+          notificationExport: "Data exported successfully!",
+          notificationImport: "Data imported successfully!",
+          confirmReset: "Are you sure you want to delete all CV data?",
+          confirmLeave:
+            "You have unsaved data. Are you sure you want to leave this page?",
+          scrollText: "Scroll to see more",
+          emailPlaceholder: "email@example.com",
+          teleponPlaceholder: "+1 (123) 456-7890",
+          alamatPlaceholder: "123 Example St",
+          kotaPlaceholder: "New York",
+          kontakLainPlaceholder: "Additional contact information",
+          ringkasanPlaceholder:
+            "Briefly describe your experience, skills, and career goals (maximum 3-4 sentences)",
+          // Color picker translations
+          colorLabel: "Text Color Settings",
+          primaryColorLabel: "Primary Name Color",
+          secondaryColorLabel: "Title & Accent Color",
+          accentColorLabel: "Additional Accent Color",
+          lightColorLabel: "Light Text Color",
+          // Dynamic placeholders
+          skillPlaceholder: "Skill name",
+          skillPercentPlaceholder: "%",
+          softSkillPlaceholder: "Example: Communication",
+          educationPlaceholder: "Example: 2016 - University of Indonesia",
+          experienceCompanyPlaceholder: "Company Name",
+          experiencePositionPlaceholder: "Position",
+          experienceDescriptionPlaceholder: "Job Description",
+          hobbyPlaceholder: "Example: Reading, Cycling",
+        },
+      };
+      // Initialize app
+      document.addEventListener("DOMContentLoaded", function () {
+        // Load saved data first
+        loadSavedData();
+        initializeApp();
+        setupEventListeners();
+        updateLanguage();
+        checkScrollable();
+        setupColorPickers();
+      });
+      function initializeApp() {
+        // Add default items to dynamic lists
+        if (document.getElementById("keahlianList").children.length === 0) {
+          tambahItemKeahlian();
+        }
+        if (document.getElementById("softskillList").children.length === 0) {
+          tambahItem("softskillList", [""]);
+        }
+        if (document.getElementById("pendidikanList").children.length === 0) {
+          tambahItem("pendidikanList", [""]);
+        }
+        if (document.getElementById("hobiList").children.length === 0) {
+          tambahItem("hobiList", [""]);
+        }
+        if (document.getElementById("pengalamanList").children.length === 0) {
+          tambahItem("pengalamanList", ["", "", ""], "pengalaman");
+        }
+        // Setup drag and drop for photo
+        setupDragAndDrop();
+        // Setup auto-save
+        setupAutoSave();
+      }
+      function setupEventListeners() {
+        // Add event listeners to all form inputs
+        document
+          .querySelectorAll(
+            ".form-panel input, .form-panel textarea, .form-panel select"
+          )
+          .forEach((element) => {
+            element.addEventListener("input", function () {
+              isDataChanged = true;
+              resetAutoSaveTimer();
+            });
+            element.addEventListener("change", function () {
+              isDataChanged = true;
+              resetAutoSaveTimer();
+            });
+          });
+        // Add beforeunload event listener
+        window.addEventListener("beforeunload", function (event) {
+          if (isDataChanged) {
+            const message = translations[currentLanguage].confirmLeave;
+            event.returnValue = message;
+            return message;
+          }
+        });
+        // Add scroll event listener to template options
+        const templateOptions = document.getElementById("templateOptions");
+        templateOptions.addEventListener("scroll", function () {
+          checkScrollable();
+        });
+      }
+      function checkScrollable() {
+        const templateOptions = document.getElementById("templateOptions");
+        const scrollIndicator = document.getElementById("scrollIndicator");
+        if (templateOptions.scrollHeight > templateOptions.clientHeight) {
+          scrollIndicator.style.display = "flex";
+        } else {
+          scrollIndicator.style.display = "none";
+        }
+      }
+      function setupDragAndDrop() {
+        const dragArea = document.getElementById("dragArea");
+        const photoInput = document.getElementById("photoInput");
+        // Prevent default drag behaviors
+        ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+          dragArea.addEventListener(eventName, preventDefaults, false);
+          document.body.addEventListener(eventName, preventDefaults, false);
+        });
+        // Highlight drop area when item is dragged over it
+        ["dragenter", "dragover"].forEach((eventName) => {
+          dragArea.addEventListener(eventName, highlight, false);
+        });
+        ["dragleave", "drop"].forEach((eventName) => {
+          dragArea.addEventListener(eventName, unhighlight, false);
+        });
+        // Handle dropped files
+        dragArea.addEventListener("drop", handleDrop, false);
+        // Handle click to upload
+        dragArea.addEventListener("click", function () {
+          photoInput.click();
+        });
+        // Handle file input change
+        photoInput.addEventListener("change", function () {
+          if (this.files.length) {
+            handleFiles(this.files);
+          }
+        });
+        function preventDefaults(e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        function highlight() {
+          dragArea.classList.add("active");
+        }
+        function unhighlight() {
+          dragArea.classList.remove("active");
+        }
+        function handleDrop(e) {
+          const dt = e.dataTransfer;
+          const files = dt.files;
+          handleFiles(files);
+        }
+        function handleFiles(files) {
+          if (files.length > 0) {
+            const file = files[0];
+            if (file.type.startsWith("image/")) {
+              uploadFoto({ target: { files: [file] } });
+            } else {
+              showNotification("error", "Please upload an image file");
+            }
+          }
+        }
+      }
+      function setupAutoSave() {
+        // Auto-save every 30 seconds if data has changed
+        setInterval(function () {
+          if (isDataChanged) {
+            autoSaveData();
+          }
+        }, 30000);
+      }
+      function resetAutoSaveTimer() {
+        if (autoSaveTimer) {
+          clearTimeout(autoSaveTimer);
+        }
+        autoSaveTimer = setTimeout(function () {
+          autoSaveData();
+        }, 2000); // Auto-save after 2 seconds of inactivity
+      }
+      function autoSaveData() {
+        saveDataToLocalStorage();
+        showAutoSaveIndicator();
+        isDataChanged = false;
+      }
+      function showAutoSaveIndicator() {
+        const indicator = document.getElementById("autoSaveIndicator");
+        indicator.classList.add("show");
+        setTimeout(function () {
+          indicator.classList.remove("show");
+        }, 2000);
+      }
+      function changeLanguage() {
+        currentLanguage = document.getElementById("languageSelect").value;
+        updateLanguage();
+        updateCV();
+        // Save language preference
+        localStorage.setItem("cvLanguage", currentLanguage);
+      }
+      function updateLanguage() {
+        const lang = translations[currentLanguage];
+        // Update all text elements
+        Object.keys(lang).forEach((key) => {
+          const element = document.getElementById(key);
+          if (element) {
+            if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+              element.placeholder = lang[key];
+            } else if (element.tagName === "SELECT") {
+              // Update select options based on language
+              if (key === "inputPribadi3") {
+                // Jenis Kelamin options
+                element.innerHTML = `
+                <option value="">${
+                  currentLanguage === "id"
+                    ? "Pilih Jenis Kelamin"
+                    : "Select Gender"
+                }</option>
+                <option value="Laki-Laki">${
+                  currentLanguage === "id" ? "Laki-Laki" : "Male"
+                }</option>
+                <option value="Perempuan">${
+                  currentLanguage === "id" ? "Perempuan" : "Female"
+                }</option>
+              `;
+              } else if (key === "inputPribadi4") {
+                // Status options
+                element.innerHTML = `
+                <option value="">${
+                  currentLanguage === "id" ? "Pilih Status" : "Select Status"
+                }</option>
+                <option value="Lajang">${
+                  currentLanguage === "id" ? "Lajang" : "Single"
+                }</option>
+                <option value="Menikah">${
+                  currentLanguage === "id" ? "Menikah" : "Married"
+                }</option>
+                <option value="Belum Menikah">${
+                  currentLanguage === "id" ? "Belum Menikah" : "Not Married"
+                }</option>
+                <option value="Duda">${
+                  currentLanguage === "id" ? "Duda" : "Widower"
+                }</option>
+                <option value="Janda">${
+                  currentLanguage === "id" ? "Janda" : "Widow"
+                }</option>
+              `;
+              }
+            } else {
+              element.textContent = lang[key];
+            }
+          }
+        });
+        // Update body class for language-specific styles
+        document.body.className = `lang-${currentLanguage}`;
+      }
+      function selectTemplate(template) {
+        currentTemplate = template;
+        // Update active template option
+        document.querySelectorAll(".template-option").forEach((option) => {
+          option.classList.remove("active");
+        });
+        document
+          .querySelector(`[data-template="${template}"]`)
+          .classList.add("active");
+        // Update CV panel class
+        const cvPanel = document.getElementById("cvPanel");
+        cvPanel.className = `cv-container template-${template}`;
+        // Save template preference
+        localStorage.setItem("selectedTemplate", template);
+        // Auto-save data
+        saveDataToLocalStorage();
+      }
+      function uploadFoto(event) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const foto = reader.result;
+          document.getElementById("fotoProfil").src = foto;
+          localStorage.setItem("fotoProfil", foto);
+          isDataChanged = true;
+          saveDataToLocalStorage();
+        };
+        reader.readAsDataURL(event.target.files[0]);
+      }
+      function tambahItem(idList, placeholders = ["text"], type = "") {
+        const container = document.getElementById(idList);
+        const wrapper = document.createElement("div");
+        wrapper.className = "dynamic-item";
+        // Add inputs based on placeholders
+        placeholders.forEach((ph, index) => {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = ph;
+          input.value = "";
+          // Add event listener for auto-save
+          input.addEventListener("input", function () {
+            isDataChanged = true;
+            resetAutoSaveTimer();
+          });
+          if (type === "pengalaman" && index === 0) {
+            input.addEventListener("input", function () {
+              isDataChanged = true;
+              resetAutoSaveTimer();
+            });
+          }
+          wrapper.appendChild(input);
+        });
+        // Add remove button
+        const delBtn = document.createElement("button");
+        delBtn.className = "remove-item";
+        delBtn.innerHTML = '<i class="fas fa-times"></i>';
+        delBtn.onclick = function () {
+          container.removeChild(wrapper);
+          isDataChanged = true;
+          resetAutoSaveTimer();
+          saveDataToLocalStorage();
+        };
+        wrapper.appendChild(delBtn);
+        container.appendChild(wrapper);
+        isDataChanged = true;
+        resetAutoSaveTimer();
+        saveDataToLocalStorage();
+      }
+      function tambahItemKeahlian() {
+        const container = document.getElementById("keahlianList");
+        const wrapper = document.createElement("div");
+        wrapper.className = "dynamic-item";
+        // Input untuk nama keahlian
+        const skillInput = document.createElement("input");
+        skillInput.type = "text";
+        skillInput.placeholder = translations[currentLanguage].skillPlaceholder;
+        skillInput.className = "skill-name-input";
+        // Input untuk persentase
+        const percentInput = document.createElement("input");
+        percentInput.type = "number";
+        percentInput.min = "0";
+        percentInput.max = "100";
+        percentInput.placeholder = translations[currentLanguage].skillPercentPlaceholder;
+        percentInput.className = "skill-percent-input";
+        percentInput.style.width = "80px";
+        // Tambahkan event listeners
+        skillInput.addEventListener("input", function () {
+          isDataChanged = true;
+          resetAutoSaveTimer();
+        });
+        percentInput.addEventListener("input", function () {
+          // Validasi input
+          if (this.value > 100) this.value = 100;
+          if (this.value < 0) this.value = 0;
+          isDataChanged = true;
+          resetAutoSaveTimer();
+        });
+        wrapper.appendChild(skillInput);
+        wrapper.appendChild(percentInput);
+        // Add remove button
+        const delBtn = document.createElement("button");
+        delBtn.className = "remove-item";
+        delBtn.innerHTML = '<i class="fas fa-times"></i>';
+        delBtn.onclick = function () {
+          container.removeChild(wrapper);
+          isDataChanged = true;
+          resetAutoSaveTimer();
+          saveDataToLocalStorage();
+        };
+        wrapper.appendChild(delBtn);
+        container.appendChild(wrapper);
+        isDataChanged = true;
+        resetAutoSaveTimer();
+        saveDataToLocalStorage();
+      }
+      function truncateText(text, maxLength) {
+        if (!text) return "";
+        // Remove extra spaces and newlines
+        let truncated = text.trim().replace(/\s+/g, " ");
+        // Truncate if too long
+        if (truncated.length > maxLength) {
+          truncated = truncated.substring(0, maxLength) + "...";
+        }
+        return truncated;
+      }
+      function updateCV() {
+        showProgress(30);
+        // Get form values
+        const nama = document.getElementById("inputNama").value;
+        const profesi = document.getElementById("inputProfesi").value;
+        const ringkasan = document.getElementById("inputRingkasan").value;
+        const pribadi = document.getElementById("inputPribadi").value;
+        const pribadi1 = document.getElementById("inputPribadi1").value;
+        const pribadi2 = document.getElementById("inputPribadi2").value;
+        const pribadi3 = document.getElementById("inputPribadi3").value;
+        const pribadi4 = document.getElementById("inputPribadi4").value;
+        // Get contact values
+        const kontak = {
+          email: document.getElementById("inputEmail").value,
+          telepon: document.getElementById("inputTelepon").value,
+          alamat: document.getElementById("inputAlamat").value,
+          kota: document.getElementById("inputKota").value,
+          lain: document.getElementById("inputKontakLain").value,
+        };
+        // Get social media values
+        const socialMedia = {
+          linkedin: document.getElementById("inputLinkedIn").value,
+          github: document.getElementById("inputGitHub").value,
+          instagram: document.getElementById("inputInstagram").value,
+          twitter: document.getElementById("inputTwitter").value,
+          facebook: document.getElementById("inputFacebook").value,
+          website: document.getElementById("inputWebsite").value,
+        };
+        // Update CV elements
+        document.getElementById("nama").innerText = nama || "NAMA ANDA";
+        document.getElementById("profesi").innerText =
+          profesi || "Profesi Anda";
+        // Truncate ringkasan to prevent overflow
+        const truncatedRingkasan = truncateText(ringkasan, 300);
+        document.getElementById("ringkasanProfesi").innerHTML = sanitizeHTML(
+          truncatedRingkasan
+        ).replace(/\n/g, "<br>");
+        // Update data pribadi
+        document.getElementById("dataPribadi").innerHTML = sanitizeHTML(
+          pribadi
+        ).replace(/\n/g, "<br>");
+        document.getElementById("dataPribadi1").innerText = truncateText(
+          pribadi1,
+          50
+        );
+        document.getElementById("dataPribadi2").innerText = truncateText(
+          pribadi2,
+          50
+        );
+        document.getElementById("dataPribadi3").innerText = truncateText(
+          pribadi3,
+          20
+        );
+        document.getElementById("dataPribadi4").innerText = truncateText(
+          pribadi4,
+          20
+        );
+        // Update contact info
+        updateContactInfo(kontak);
+        // Update social media links
+        updateSocialMedia(socialMedia);
+        // Update skills
+        updateSkills();
+        // Update soft skills
+        updateSoftSkills();
+        // Update education
+        updateEducation();
+        // Update experience
+        updateExperience();
+        // Update hobbies
+        updateHobbies();
+        // Apply text colors
+        applyTextColors();
+        // Save data
+        saveDataToLocalStorage();
+        showProgress(100);
+        setTimeout(() => {
+          hideProgress();
+          showNotification(
+            "success",
+            translations[currentLanguage].notificationSuccess
+          );
+        }, 500);
+        isDataChanged = false;
+      }
+      function updateContactInfo(kontak) {
+        const container = document.getElementById("contactInfo");
+        container.innerHTML = "";
+        // Define contact fields with their icons
+        const contactFields = [
+          { key: "email", icon: "fas fa-envelope", label: "Email" },
+          { key: "telepon", icon: "fas fa-phone", label: "Telepon" },
+          { key: "alamat", icon: "fas fa-map-marker-alt", label: "Alamat" },
+          { key: "kota", icon: "fas fa-city", label: "Kota" },
+          { key: "lain", icon: "fas fa-info-circle", label: "Lainnya" },
+        ];
+        // Add contact items if they have values
+        contactFields.forEach((field) => {
+          const value = truncateText(kontak[field.key], 50);
+          if (value.trim()) {
+            const item = document.createElement("div");
+            item.className = "contact-item";
+            // Create mailto link for email
+            if (field.key === "email") {
+              item.innerHTML = `
+              <i class="${field.icon}"></i>
+              <a href="mailto:${
+                kontak[field.key]
+              }" style="color: white; text-decoration: none;">${value}</a>
+            `;
+            }
+            // Create tel link for phone
+            else if (field.key === "telepon") {
+              item.innerHTML = `
+              <i class="${field.icon}"></i>
+              <a href="tel:${kontak[field.key].replace(
+                /\s+/g,
+                ""
+              )}" style="color: white; text-decoration: none;">${value}</a>
+            `;
+            }
+            // Regular text for other fields
+            else {
+              item.innerHTML = `
+              <i class="${field.icon}"></i>
+              <span>${value}</span>
+            `;
+            }
+            container.appendChild(item);
+          }
+        });
+      }
+      function updateSocialMedia(socialMedia) {
+        const container = document.getElementById("socialLinks");
+        container.innerHTML = "";
+        // Define social media platforms with their icons and URL patterns
+        const platforms = [
+          {
+            key: "linkedin",
+            icon: "fab fa-linkedin-in",
+            urlPattern: "https://linkedin.com/in/",
+            name: "LinkedIn",
+          },
+          {
+            key: "github",
+            icon: "fab fa-github",
+            urlPattern: "https://github.com/",
+            name: "GitHub",
+          },
+          {
+            key: "instagram",
+            icon: "fab fa-instagram",
+            urlPattern: "https://instagram.com/",
+            name: "Instagram",
+          },
+          {
+            key: "twitter",
+            icon: "fab fa-twitter",
+            urlPattern: "https://twitter.com/",
+            name: "Twitter",
+          },
+          {
+            key: "facebook",
+            icon: "fab fa-facebook-f",
+            urlPattern: "https://facebook.com/",
+            name: "Facebook",
+          },
+          {
+            key: "website",
+            icon: "fas fa-globe",
+            urlPattern: "",
+            name: "Website",
+          },
+        ];
+        // Add social media links if they have values
+        platforms.forEach((platform) => {
+          const value = socialMedia[platform.key];
+          if (value.trim()) {
+            const link = document.createElement("a");
+            link.className = "social-link";
+            // Set href based on platform type
+            if (platform.key === "website") {
+              // For website, check if it already has http/https
+              if (value.startsWith("http://") || value.startsWith("https://")) {
+                link.href = value;
+              } else {
+                link.href = `https://${value}`;
+              }
+            } else {
+              link.href = `${platform.urlPattern}${value}`;
+            }
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.title = platform.name;
+            link.innerHTML = `
+            <i class="${platform.icon}"></i>
+            <span class="social-username">${truncateText(value, 20)}</span>
+          `;
+            container.appendChild(link);
+          }
+        });
+      }
+      function updateSkills() {
+        const container = document.getElementById("kemampuanContainer");
+        container.innerHTML = "";
+        // Hapus batasan maksimal keahlian
+        let skillCount = 0;
+        document.querySelectorAll("#keahlianList > div").forEach((row) => {
+          const skillNameInput = row.querySelector(".skill-name-input");
+          const skillPercentInput = row.querySelector(".skill-percent-input");
+          if (skillNameInput && skillNameInput.value.trim()) {
+            const skillBar = document.createElement("div");
+            skillBar.className = "skill-bar";
+            const skillName = document.createElement("div");
+            skillName.className = "skill-name";
+            // Truncate skill name if too long
+            const truncatedSkill = truncateText(
+              skillNameInput.value.trim(),
+              30
+            );
+            // Gunakan persentase dari input atau default 80% jika kosong
+            const percent = skillPercentInput.value
+              ? skillPercentInput.value
+              : 80;
+            skillName.innerHTML = `<span>${truncatedSkill}</span><span>${percent}%</span>`;
+            const skillProgress = document.createElement("div");
+            skillProgress.className = "skill-progress";
+            const skillLevel = document.createElement("div");
+            skillLevel.className = "skill-level";
+            skillLevel.style.width = `${percent}%`;
+            skillProgress.appendChild(skillLevel);
+            skillBar.appendChild(skillName);
+            skillBar.appendChild(skillProgress);
+            container.appendChild(skillBar);
+            skillCount++;
+          }
+        });
+        // Jika tidak ada keahlian, tampilkan pesan
+        if (skillCount === 0) {
+          const noSkillsMsg = document.createElement("div");
+          noSkillsMsg.style.textAlign = "center";
+          noSkillsMsg.style.padding = "10px";
+          noSkillsMsg.style.color = "rgba(255, 255, 255, 0.7)";
+          noSkillsMsg.textContent =
+            currentLanguage === "id"
+              ? "Belum ada keahlian ditambahkan"
+              : "No skills added yet";
+          container.appendChild(noSkillsMsg);
+        }
+      }
+      function updateSoftSkills() {
+        const container = document.getElementById("softskillContainer");
+        container.innerHTML = "";
+        // Hapus batasan maksimal soft skills
+        let skillCount = 0;
+        document.querySelectorAll("#softskillList input").forEach((input) => {
+          if (input.value.trim()) {
+            const skill = document.createElement("div");
+            skill.className = "hobi-icon";
+            // Truncate skill name if too long
+            const truncatedSkill = truncateText(input.value.trim(), 25);
+            skill.innerHTML = `<i class="fas fa-check-circle"></i> ${truncatedSkill}`;
+            container.appendChild(skill);
+            skillCount++;
+          }
+        });
+        // Jika tidak ada soft skills, tampilkan pesan
+        if (skillCount === 0) {
+          const noSkillsMsg = document.createElement("div");
+          noSkillsMsg.style.textAlign = "center";
+          noSkillsMsg.style.padding = "10px";
+          noSkillsMsg.style.color = "rgba(255, 255, 255, 0.7)";
+          noSkillsMsg.textContent =
+            currentLanguage === "id"
+              ? "Belum ada soft skills ditambahkan"
+              : "No soft skills added yet";
+          container.appendChild(noSkillsMsg);
+        }
+      }
+      function updateEducation() {
+        const container = document.getElementById("pendidikanContainer");
+        container.innerHTML = "";
+        // Hapus batasan maksimal pendidikan
+        let entryCount = 0;
+        document.querySelectorAll("#pendidikanList input").forEach((input) => {
+          if (input.value.trim()) {
+            const item = document.createElement("div");
+            item.className = "timeline-item";
+            const value = input.value.trim();
+            const yearMatch = value.match(/^(\d{4})\s*-\s*(.+)/);
+            if (yearMatch) {
+              const year = yearMatch[1];
+              const school = truncateText(yearMatch[2], 40);
+              item.innerHTML = `
+              <div class="timeline-date">${year}</div>
+              <div class="timeline-title">${school}</div>
+            `;
+            } else {
+              item.innerHTML = `
+              <div class="timeline-title">${truncateText(value, 40)}</div>
+            `;
+            }
+            container.appendChild(item);
+            entryCount++;
+          }
+        });
+        // Jika tidak ada pendidikan, tampilkan pesan
+        if (entryCount === 0) {
+          const noEduMsg = document.createElement("div");
+          noEduMsg.style.textAlign = "center";
+          noEduMsg.style.padding = "10px";
+          noEduMsg.style.color = "rgba(255, 255, 255, 0.7)";
+          noEduMsg.textContent =
+            currentLanguage === "id"
+              ? "Belum ada pendidikan ditambahkan"
+              : "No education added yet";
+          container.appendChild(noEduMsg);
+        }
+      }
+      function updateExperience() {
+        const container = document.getElementById("pengalamanContainer");
+        container.innerHTML = "";
+        // Hapus batasan maksimal pengalaman
+        let entryCount = 0;
+        document.querySelectorAll("#pengalamanList > div").forEach((row) => {
+          const inputs = row.querySelectorAll("input");
+          if (
+            inputs[0].value.trim() ||
+            inputs[1].value.trim() ||
+            inputs[2].value.trim()
+          ) {
+            const item = document.createElement("div");
+            item.className = "timeline-item";
+            const company = truncateText(inputs[0].value.trim(), 30);
+            const position = truncateText(inputs[1].value.trim(), 30);
+            const description = truncateText(inputs[2].value.trim(), 100);
+            item.innerHTML = `
+            <div class="timeline-title ">${company}</div>
+            <div class="timeline-subtitle timeline-date">${position}</div>
+            <div class="timeline-content ">${description}</div>
+          `;
+            container.appendChild(item);
+            entryCount++;
+          }
+        });
+        // Jika tidak ada pengalaman, tampilkan pesan
+        if (entryCount === 0) {
+          const noExpMsg = document.createElement("div");
+          noExpMsg.style.textAlign = "center";
+          noExpMsg.style.padding = "10px";
+          noExpMsg.style.color = "rgba(255, 255, 255, 0.7)";
+          noExpMsg.textContent =
+            currentLanguage === "id"
+              ? "Belum ada pengalaman ditambahkan"
+              : "No experience added yet";
+          container.appendChild(noExpMsg);
+        }
+      }
+      function updateHobbies() {
+        const container = document.getElementById("hobi");
+        container.innerHTML = "";
+        // Hapus batasan maksimal hobi
+        let hobbyCount = 0;
+        const getIconForHobby = (hobi) => {
+          const h = hobi.toLowerCase();
+          if (h.includes("musik") || h.includes("nyanyi") || h.includes("lagu"))
+            return "🎵";
+          if (h.includes("baca") || h.includes("buku") || h.includes("novel"))
+            return "📚";
+          if (
+            h.includes("gambar") ||
+            h.includes("lukis") ||
+            h.includes("desain") ||
+            h.includes("seni")
+          )
+            return "🎨";
+          if (
+            h.includes("main game") ||
+            h.includes("game") ||
+            h.includes("gaming")
+          )
+            return "🎮";
+          if (h.includes("bola") || h.includes("sepak") || h.includes("futsal"))
+            return "⚽";
+          if (
+            h.includes("panjat") ||
+            h.includes("gunung") ||
+            h.includes("mendaki")
+          )
+            return "🧗";
+          if (h.includes("sepeda") || h.includes("bersepeda")) return "🚴";
+          if (
+            h.includes("film") ||
+            h.includes("nonton") ||
+            h.includes("bioskop")
+          )
+            return "🎬";
+          if (h.includes("masak")) return "👨‍🍳";
+          if (
+            h.includes("travel") ||
+            h.includes("jalan") ||
+            h.includes("wisata")
+          )
+            return "🌍";
+          if (h.includes("renang")) return "🏊";
+          if (
+            h.includes("menulis") ||
+            h.includes("puisi") ||
+            h.includes("jurnal")
+          )
+            return "✍️";
+          if (h.includes("fotografi") || h.includes("foto")) return "📸";
+          return "⭐";
+        };
+        document.querySelectorAll("#hobiList input").forEach((input) => {
+          if (input.value.trim()) {
+            const div = document.createElement("div");
+            div.className = "hobi-icon";
+            const span = document.createElement("span");
+            span.style.fontSize = "24px";
+            // Truncate hobby name if too long
+            const truncatedHobby = truncateText(input.value.trim(), 20);
+            span.textContent = getIconForHobby(truncatedHobby);
+            div.appendChild(span);
+            div.appendChild(document.createTextNode(" " + truncatedHobby));
+            container.appendChild(div);
+            hobbyCount++;
+          }
+        });
+        // Jika tidak ada hobi, tampilkan pesan
+        if (hobbyCount === 0) {
+          const noHobbyMsg = document.createElement("div");
+          noHobbyMsg.style.textAlign = "center";
+          noHobbyMsg.style.padding = "10px";
+          noHobbyMsg.style.color = "#6c757d";
+          noHobbyMsg.textContent =
+            currentLanguage === "id"
+              ? "Belum ada hobi ditambahkan"
+              : "No hobbies added yet";
+          container.appendChild(noHobbyMsg);
+        }
+      }
+      function saveDataToLocalStorage() {
+        const data = {
+          nama: document.getElementById("inputNama").value,
+          profesi: document.getElementById("inputProfesi").value,
+          ringkasan: document.getElementById("inputRingkasan").value,
+          kontak: {
+            email: document.getElementById("inputEmail").value,
+            telepon: document.getElementById("inputTelepon").value,
+            alamat: document.getElementById("inputAlamat").value,
+            kota: document.getElementById("inputKota").value,
+            lain: document.getElementById("inputKontakLain").value,
+          },
+          pribadi: document.getElementById("inputPribadi").value,
+          pribadi1: document.getElementById("inputPribadi1").value,
+          pribadi2: document.getElementById("inputPribadi2").value,
+          pribadi3: document.getElementById("inputPribadi3").value,
+          pribadi4: document.getElementById("inputPribadi4").value,
+          // Simpan data keahlian dengan persentase
+          keahlianList: Array.from(
+            document.querySelectorAll("#keahlianList > div")
+          ).map((row) => {
+            const skillNameInput = row.querySelector(".skill-name-input");
+            const skillPercentInput = row.querySelector(".skill-percent-input");
+            return {
+              name: skillNameInput ? skillNameInput.value : "",
+              percent: skillPercentInput ? skillPercentInput.value : "",
+            };
+          }),
+          socialMedia: {
+            linkedin: document.getElementById("inputLinkedIn").value,
+            github: document.getElementById("inputGitHub").value,
+            instagram: document.getElementById("inputInstagram").value,
+            twitter: document.getElementById("inputTwitter").value,
+            facebook: document.getElementById("inputFacebook").value,
+            website: document.getElementById("inputWebsite").value,
+          },
+          softskillList: Array.from(
+            document.querySelectorAll("#softskillList input")
+          ).map((i) => i.value),
+          pendidikanList: Array.from(
+            document.querySelectorAll("#pendidikanList input")
+          ).map((i) => i.value),
+          pengalamanList: Array.from(
+            document.querySelectorAll("#pengalamanList > div")
+          ).map((div) =>
+            Array.from(div.querySelectorAll("input")).map((i) => i.value)
+          ),
+          hobiList: Array.from(
+            document.querySelectorAll("#hobiList input")
+          ).map((i) => i.value),
+          template: currentTemplate,
+          language: currentLanguage,
+          // Save color settings
+          colors: {
+            primary: document.getElementById("primaryColor").value,
+            secondary: document.getElementById("secondaryColor").value,
+            accent: document.getElementById("accentColor").value,
+            light: document.getElementById("lightColor").value,
+          },
+        };
+        // Encrypt data before saving
+        const encryptedData = CryptoJS.AES.encrypt(
+          JSON.stringify(data),
+          "cv-pro-secret"
+        ).toString();
+        localStorage.setItem("cvData", encryptedData);
+      }
+      function loadSavedData() {
+        // Load language preference
+        const savedLanguage = localStorage.getItem("cvLanguage");
+        if (savedLanguage) {
+          currentLanguage = savedLanguage;
+          document.getElementById("languageSelect").value = currentLanguage;
+        }
+        const encryptedData = localStorage.getItem("cvData");
+        if (!encryptedData) return;
+        try {
+          // Decrypt data
+          const bytes = CryptoJS.AES.decrypt(encryptedData, "cv-pro-secret");
+          const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+          // Load form values
+          document.getElementById("inputNama").value = decryptedData.nama || "";
+          document.getElementById("inputProfesi").value =
+            decryptedData.profesi || "";
+          document.getElementById("inputRingkasan").value =
+            decryptedData.ringkasan || "";
+          document.getElementById("inputPribadi").value =
+            decryptedData.pribadi || "";
+          document.getElementById("inputPribadi1").value =
+            decryptedData.pribadi1 || "";
+          document.getElementById("inputPribadi2").value =
+            decryptedData.pribadi2 || "";
+          document.getElementById("inputPribadi3").value =
+            decryptedData.pribadi3 || "";
+          document.getElementById("inputPribadi4").value =
+            decryptedData.pribadi4 || "";
+          // Load contact info
+          if (decryptedData.kontak) {
+            document.getElementById("inputEmail").value =
+              decryptedData.kontak.email || "";
+            document.getElementById("inputTelepon").value =
+              decryptedData.kontak.telepon || "";
+            document.getElementById("inputAlamat").value =
+              decryptedData.kontak.alamat || "";
+            document.getElementById("inputKota").value =
+              decryptedData.kontak.kota || "";
+            document.getElementById("inputKontakLain").value =
+              decryptedData.kontak.lain || "";
+          }
+          // Load social media
+          if (decryptedData.socialMedia) {
+            document.getElementById("inputLinkedIn").value =
+              decryptedData.socialMedia.linkedin || "";
+            document.getElementById("inputGitHub").value =
+              decryptedData.socialMedia.github || "";
+            document.getElementById("inputInstagram").value =
+              decryptedData.socialMedia.instagram || "";
+            document.getElementById("inputTwitter").value =
+              decryptedData.socialMedia.twitter || "";
+            document.getElementById("inputFacebook").value =
+              decryptedData.socialMedia.facebook || "";
+            document.getElementById("inputWebsite").value =
+              decryptedData.socialMedia.website || "";
+          }
+          // Load template
+          if (decryptedData.template) {
+            selectTemplate(decryptedData.template);
+          }
+          // Load language
+          if (decryptedData.language) {
+            currentLanguage = decryptedData.language;
+            document.getElementById("languageSelect").value = currentLanguage;
+            updateLanguage();
+          }
+          // Load colors
+          if (decryptedData.colors) {
+            document.getElementById("primaryColor").value =
+              decryptedData.colors.primary || "#212529";
+            document.getElementById("primaryColorText").value =
+              decryptedData.colors.primary || "#212529";
+            document.getElementById("secondaryColor").value =
+              decryptedData.colors.secondary || "#4361ee";
+            document.getElementById("secondaryColorText").value =
+              decryptedData.colors.secondary || "#4361ee";
+            document.getElementById("accentColor").value =
+              decryptedData.colors.accent || "#3a0ca3";
+            document.getElementById("accentColorText").value =
+              decryptedData.colors.accent || "#3a0ca3";
+            document.getElementById("lightColor").value =
+              decryptedData.colors.light || "#f8f9fa";
+            document.getElementById("lightColorText").value =
+              decryptedData.colors.light || "#f8f9fa";
+          }
+          // Load keahlian list
+          if (
+            decryptedData.keahlianList &&
+            decryptedData.keahlianList.length > 0
+          ) {
+            const container = document.getElementById("keahlianList");
+            container.innerHTML = "";
+            decryptedData.keahlianList.forEach((skill) => {
+              const wrapper = document.createElement("div");
+              wrapper.className = "dynamic-item";
+              // Input untuk nama keahlian
+              const skillInput = document.createElement("input");
+              skillInput.type = "text";
+              skillInput.placeholder = translations[currentLanguage].skillPlaceholder;
+              skillInput.className = "skill-name-input";
+              skillInput.value = skill.name || "";
+              // Input untuk persentase
+              const percentInput = document.createElement("input");
+              percentInput.type = "number";
+              percentInput.min = "0";
+              percentInput.max = "100";
+              percentInput.placeholder = translations[currentLanguage].skillPercentPlaceholder;
+              percentInput.className = "skill-percent-input";
+              percentInput.style.width = "80px";
+              percentInput.value = skill.percent || "";
+              // Tambahkan event listeners
+              skillInput.addEventListener("input", function () {
+                isDataChanged = true;
+                resetAutoSaveTimer();
+              });
+              percentInput.addEventListener("input", function () {
+                // Validasi input
+                if (this.value > 100) this.value = 100;
+                if (this.value < 0) this.value = 0;
+                isDataChanged = true;
+                resetAutoSaveTimer();
+              });
+              wrapper.appendChild(skillInput);
+              wrapper.appendChild(percentInput);
+              // Add remove button
+              const delBtn = document.createElement("button");
+              delBtn.className = "remove-item";
+              delBtn.innerHTML = '<i class="fas fa-times"></i>';
+              delBtn.onclick = function () {
+                container.removeChild(wrapper);
+                isDataChanged = true;
+                resetAutoSaveTimer();
+                saveDataToLocalStorage();
+              };
+              wrapper.appendChild(delBtn);
+              container.appendChild(wrapper);
+            });
+          } else {
+            // Tambahkan satu item kosong jika tidak ada data
+            tambahItemKeahlian();
+          }
+          // Load dynamic lists
+          loadDynamicList("softskillList", decryptedData.softskillList || [""]);
+          loadDynamicList(
+            "pendidikanList",
+            decryptedData.pendidikanList || [""]
+          );
+          loadDynamicList("hobiList", decryptedData.hobiList || [""]);
+          loadDynamicList(
+            "pengalamanList",
+            decryptedData.pengalamanList || [["", "", ""]],
+            "pengalaman"
+          );
+          // Load photo
+          if (localStorage.getItem("fotoProfil")) {
+            document.getElementById("fotoProfil").src =
+              localStorage.getItem("fotoProfil");
+          }
+          // Update CV
+          updateCV();
+        } catch (e) {
+          console.error("Error loading saved data:", e);
+        }
+      }
+      function loadDynamicList(idList, values, type = "") {
+        const container = document.getElementById(idList);
+        container.innerHTML = "";
+        values.forEach((value) => {
+          if (type === "pengalaman") {
+            const wrapper = document.createElement("div");
+            wrapper.className = "dynamic-item";
+            // Placeholder untuk pengalaman
+            const placeholders = [
+              translations[currentLanguage].experienceCompanyPlaceholder,
+              translations[currentLanguage].experiencePositionPlaceholder,
+              translations[currentLanguage].experienceDescriptionPlaceholder
+            ];
+            
+            value.forEach((val, index) => {
+              const input = document.createElement("input");
+              input.type = "text";
+              input.value = val;
+              input.placeholder = placeholders[index];
+              
+              // Add event listener for auto-save
+              input.addEventListener("input", function () {
+                isDataChanged = true;
+                resetAutoSaveTimer();
+              });
+              
+              wrapper.appendChild(input);
+            });
+            
+            const delBtn = document.createElement("button");
+            delBtn.className = "remove-item";
+            delBtn.innerHTML = '<i class="fas fa-times"></i>';
+            delBtn.onclick = function () {
+              container.removeChild(wrapper);
+              isDataChanged = true;
+              resetAutoSaveTimer();
+              saveDataToLocalStorage();
+            };
+            wrapper.appendChild(delBtn);
+            container.appendChild(wrapper);
+          } else {
+            const wrapper = document.createElement("div");
+            wrapper.className = "dynamic-item";
+            
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = value;
+            
+            // Set placeholder berdasarkan idList
+            if (idList === "softskillList") {
+              input.placeholder = translations[currentLanguage].softSkillPlaceholder;
+            } else if (idList === "pendidikanList") {
+              input.placeholder = translations[currentLanguage].educationPlaceholder;
+            } else if (idList === "hobiList") {
+              input.placeholder = translations[currentLanguage].hobbyPlaceholder;
+            }
+            
+            // Add event listener for auto-save
+            input.addEventListener("input", function () {
+              isDataChanged = true;
+              resetAutoSaveTimer();
+            });
+            
+            wrapper.appendChild(input);
+            
+            const delBtn = document.createElement("button");
+            delBtn.className = "remove-item";
+            delBtn.innerHTML = '<i class="fas fa-times"></i>';
+            delBtn.onclick = function () {
+              container.removeChild(wrapper);
+              isDataChanged = true;
+              resetAutoSaveTimer();
+              saveDataToLocalStorage();
+            };
+            wrapper.appendChild(delBtn);
+            container.appendChild(wrapper);
+          }
+        });
+      }
+      async function downloadPDF() {
+        showLoading();
+        showProgress(0);
+        try {
+          const { jsPDF } = window.jspdf;
+          const cvContent = document.getElementById("cvContent");
+          // Set A4 dimensions
+          const a4Width = 595.28; // in pt
+          const a4Height = 841.89; // in pt
+          // Scroll to top
+          window.scrollTo(0, 0);
+          // Update progress
+          updateProgress(30);
+          // Generate canvas with high quality
+          const canvas = await html2canvas(cvContent, {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            allowTaint: true,
+          });
+          // Update progress
+          updateProgress(70);
+          const imgData = canvas.toDataURL("image/png");
+          const imgProps = {
+            width: canvas.width,
+            height: canvas.height,
+          };
+          // Calculate ratio to fit A4
+          const ratio = Math.min(
+            a4Width / imgProps.width,
+            a4Height / imgProps.height
+          );
+          const imgWidth = imgProps.width * ratio;
+          const imgHeight = imgProps.height * ratio;
+          // Create PDF
+          const doc = new jsPDF("p", "pt", "a4");
+          doc.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+          // Update progress
+          updateProgress(90);
+          // Save PDF
+          doc.save("CV-Saya.pdf");
+          // Complete progress
+          updateProgress(100);
+          setTimeout(() => {
+            hideProgress();
+            hideLoading();
+            showNotification("success", "PDF downloaded successfully!");
+          }, 500);
+        } catch (error) {
+          console.error("Error generating PDF:", error);
+          hideProgress();
+          hideLoading();
+          showNotification("error", "Error generating PDF. Please try again.");
+        }
+      }
+      function printCV() {
+        const printContent = document.getElementById("cvContent").innerHTML;
+        const originalContent = document.body.innerHTML;
+        document.body.innerHTML = `
+        <div style="padding:20px">
+          ${printContent}
+        </div>
+      `;
+        window.print();
+        document.body.innerHTML = originalContent;
+        location.reload();
+      }
+      function resetData() {
+        if (confirm(translations[currentLanguage].confirmReset)) {
+          // Save current data before reset
+          const encryptedData = localStorage.getItem("cvData");
+          if (encryptedData) {
+            previousData = encryptedData;
+          }
+          // Clear all data
+          localStorage.removeItem("cvData");
+          localStorage.removeItem("fotoProfil");
+          // Reset form
+          document
+            .querySelectorAll(
+              ".form-panel input, .form-panel textarea, .form-panel select"
+            )
+            .forEach((e) => {
+              if (e.type === "select-one") {
+                e.selectedIndex = 0;
+              } else {
+                e.value = "";
+              }
+            });
+          // Reset dynamic lists
+          document.getElementById("softskillList").innerHTML = "";
+          document.getElementById("pendidikanList").innerHTML = "";
+          document.getElementById("pengalamanList").innerHTML = "";
+          document.getElementById("hobiList").innerHTML = "";
+          document.getElementById("keahlianList").innerHTML = "";
+          // Reset photo
+          document.getElementById("fotoProfil").src =
+            "https://api.dicebear.com/9.x/pixel-art/svg";
+          // Reset template
+          selectTemplate("default");
+          // Reset colors to default
+          document.getElementById("primaryColor").value = "#212529";
+          document.getElementById("primaryColorText").value = "#212529";
+          document.getElementById("secondaryColor").value = "#4361ee";
+          document.getElementById("secondaryColorText").value = "#4361ee";
+          document.getElementById("accentColor").value = "#3a0ca3";
+          document.getElementById("accentColorText").value = "#3a0ca3";
+          document.getElementById("lightColor").value = "#f8f9fa";
+          document.getElementById("lightColorText").value = "#f8f9fa";
+          // Re-initialize default items
+          tambahItem("softskillList", [""]);
+          tambahItem("pendidikanList", [""]);
+          tambahItem("hobiList", [""]);
+          tambahItem("pengalamanList", ["", "", ""], "pengalaman");
+          tambahItemKeahlian();
+          // Update CV
+          updateCV();
+          // Show undo button
+          document.getElementById("undoButton").style.display = "block";
+          showNotification(
+            "success",
+            translations[currentLanguage].notificationReset
+          );
+        }
+      }
+      function undoReset() {
+        if (previousData) {
+          // Restore previous data
+          localStorage.setItem("cvData", previousData);
+          loadSavedData();
+          previousData = null;
+          document.getElementById("undoButton").style.display = "none";
+          showNotification(
+            "success",
+            translations[currentLanguage].notificationUndo
+          );
+        }
+      }
+      function exportData() {
+        const encryptedData = localStorage.getItem("cvData");
+        const fotoData = localStorage.getItem("fotoProfil");
+        if (!encryptedData) {
+          showNotification("error", "No data to export");
+          return;
+        }
+        const exportObj = {
+          cvData: encryptedData,
+          fotoData: fotoData,
+          exportDate: new Date().toISOString(),
+        };
+        const dataStr = JSON.stringify(exportObj);
+        const dataUri =
+          "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+        const exportFileDefaultName = "cv-data-export.json";
+        const linkElement = document.createElement("a");
+        linkElement.setAttribute("href", dataUri);
+        linkElement.setAttribute("download", exportFileDefaultName);
+        linkElement.click();
+        showNotification(
+          "success",
+          translations[currentLanguage].notificationExport
+        );
+      }
+      function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const importObj = JSON.parse(e.target.result);
+            if (importObj.cvData) {
+              localStorage.setItem("cvData", importObj.cvData);
+            }
+            if (importObj.fotoData) {
+              localStorage.setItem("fotoProfil", importObj.fotoData);
+            }
+            loadSavedData();
+            showNotification(
+              "success",
+              translations[currentLanguage].notificationImport
+            );
+          } catch (error) {
+            showNotification(
+              "error",
+              "Error importing data. Please check the file format."
+            );
+          }
+        };
+        reader.readAsText(file);
+      }
+      // Color picker functions
+      function setupColorPickers() {
+        // Setup color pickers
+        const colorInputs = [
+          "primaryColor",
+          "secondaryColor",
+          "accentColor",
+          "lightColor",
+        ];
+        colorInputs.forEach((colorId) => {
+          const colorInput = document.getElementById(colorId);
+          const colorText = document.getElementById(colorId + "Text");
+          // Update text when color picker changes
+          colorInput.addEventListener("input", function () {
+            colorText.value = this.value;
+            applyTextColors();
+            saveDataToLocalStorage();
+          });
+          // Update color picker when text changes
+          colorText.addEventListener("input", function () {
+            if (isValidColor(this.value)) {
+              colorInput.value = this.value;
+              applyTextColors();
+              saveDataToLocalStorage();
+            }
+          });
+        });
+      }
+      function isValidColor(color) {
+        // Simple validation for hex color
+        return /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(color);
+      }
+      function setColorPreset(colorId, colorValue) {
+        document.getElementById(colorId).value = colorValue;
+        document.getElementById(colorId + "Text").value = colorValue;
+        applyTextColors();
+        saveDataToLocalStorage();
+      }
+      function applyTextColors() {
+        // Get color values
+        const primaryColor = document.getElementById("primaryColor").value;
+        const secondaryColor = document.getElementById("secondaryColor").value;
+        const accentColor = document.getElementById("accentColor").value;
+        const lightColor = document.getElementById("lightColor").value;
+        // Update CSS custom properties
+        document.documentElement.style.setProperty(
+          "--text-color-primary",
+          primaryColor
+        );
+        document.documentElement.style.setProperty(
+          "--text-color-secondary",
+          secondaryColor
+        );
+        document.documentElement.style.setProperty(
+          "--text-color-accent",
+          accentColor
+        );
+        document.documentElement.style.setProperty(
+          "--text-color-light",
+          lightColor
+        );
+        // Update specific elements
+        const namaElement = document.getElementById("nama");
+        if (namaElement) {
+          namaElement.style.color = primaryColor;
+        }
+        const profesiElement = document.getElementById("profesi");
+        if (profesiElement) {
+          profesiElement.style.color = primaryColor;
+        }
+        // Update all h3 elements
+        const h3Elements = document.querySelectorAll("#cvContent h3");
+        h3Elements.forEach((h3) => {
+          h3.style.color = secondaryColor;
+        });
+        // Update timeline elements
+        const timelineDates = document.querySelectorAll(".timeline-date");
+        timelineDates.forEach((date) => {
+          date.style.color = secondaryColor;
+        });
+        const timelineItems = document.querySelectorAll(
+          ".timeline-item:before"
+        );
+        timelineItems.forEach((item) => {
+          item.style.borderColor = secondaryColor;
+        });
+        // Update social links hover
+        const socialLinks = document.querySelectorAll(".social-link");
+        socialLinks.forEach((link) => {
+          link.addEventListener("mouseenter", function () {
+            this.style.backgroundColor = secondaryColor;
+          });
+        });
+        // Update section titles
+        const sectionTitles = document.querySelectorAll(".section-title");
+        sectionTitles.forEach((title) => {
+          title.style.backgroundColor = secondaryColor;
+        });
+        // Update professional summary border
+        const professionalSummary = document.querySelector(
+          ".professional-summary"
+        );
+        if (professionalSummary) {
+          professionalSummary.style.borderLeftColor = secondaryColor;
+        }
+        // Update skill levels
+        const skillLevels = document.querySelectorAll(".skill-level");
+        skillLevels.forEach((level) => {
+          level.style.backgroundColor = lightColor;
+        });
+      }
+      // Utility functions
+      function sanitizeHTML(html) {
+        const temp = document.createElement("div");
+        temp.textContent = html;
+        return temp.innerHTML;
+      }
+      function showNotification(type, message) {
+        const notification = document.getElementById("notification");
+        const notificationText = document.getElementById("notificationText");
+        // Set notification type
+        notification.className = `notification ${type}`;
+        // Set icon based on type
+        let icon = "fa-info-circle";
+        if (type === "success") icon = "fa-check-circle";
+        if (type === "error") icon = "fa-exclamation-circle";
+        if (type === "warning") icon = "fa-exclamation-triangle";
+        // Update notification content
+        notification.querySelector("i").className = `fas ${icon}`;
+        notificationText.textContent = message;
+        // Show notification
+        notification.classList.add("show");
+        // Hide after 3 seconds
+        setTimeout(() => {
+          notification.classList.remove("show");
+        }, 3000);
+      }
+      function showProgress(percent) {
+        const progressBar = document.getElementById("progressBar");
+        progressBar.style.width = `${percent}%`;
+      }
+      function updateProgress(percent) {
+        showProgress(percent);
+      }
+      function hideProgress() {
+        setTimeout(() => {
+          showProgress(0);
+        }, 500);
+      }
+      function showLoading() {
+        document.getElementById("loadingOverlay").classList.add("active");
+      }
+      function hideLoading() {
+        document.getElementById("loadingOverlay").classList.remove("active");
+      }
+    </script>
+  </body>
+</html>
