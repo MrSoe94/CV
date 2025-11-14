@@ -41,6 +41,7 @@
         --accent-color: #3a0ca3;
         --light-color: #f8f9fa;
         --dark-color: #212529;
+
         --success-color: #28a745;
         --danger-color: #dc3545;
         --warning-color: #ffc107;
@@ -53,7 +54,10 @@
         --text-color-accent: #3a0ca3;
         --text-color-light: #f8f9fa;
         --text-color-dark: #212529;
+        /* Warna elemen timeline */
+        --timeline-dot-color: #4361ee;
       }
+
       * {
         box-sizing: border-box;
         font-family: "Open Sans", sans-serif;
@@ -324,6 +328,13 @@
       }
       .btn-warning:hover {
         background: #e0a800;
+      }
+      .btn-secondary {
+        background: #6c757d;
+        color: #fff;
+      }
+      .btn-secondary:hover {
+        background: #5a6268;
       }
       .btn-block {
         display: block;
@@ -735,23 +746,46 @@
       .fade-in {
         animation: fadeIn 0.5s ease forwards;
       }
-      /* Print Styles */
-      @media print {
-        body * {
-          visibility: hidden;
-        }
-        .cv-container,
-        .cv-container * {
-          visibility: visible;
-        }
-        .cv-container {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          box-shadow: none;
-        }
-      }
+
+ /* Print Styles */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .cv-panel,
+  .cv-panel * {
+    visibility: visible;
+  }
+
+  /* Sembunyikan panel form */
+  .form-panel {
+    display: none !important;
+  }
+
+  .container {
+    display: block;
+  }
+
+  .cv-panel {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cv-container {
+    margin: 0 auto;
+    box-shadow: none;
+    transform: scale(0.9);
+    transform-origin: top center;
+    page-break-inside: avoid;
+  }
+}
       /* Drag and Drop Styles */
       .drag-area {
         border: 2px dashed #ccc;
@@ -851,7 +885,7 @@
         height: 14px;
         border-radius: 50%;
         background: white;
-        border: 2px solid var(--text-color-secondary);
+        border: 2px solid var(--timeline-dot-color);
       }
       .timeline-date {
         font-weight: 600;
@@ -2248,22 +2282,20 @@
         document.body.className = `lang-${currentLanguage}`;
       }
       function selectTemplate(template) {
-        currentTemplate = template;
-        // Update active template option
-        document.querySelectorAll(".template-option").forEach((option) => {
-          option.classList.remove("active");
-        });
-        document
-          .querySelector(`[data-template="${template}"]`)
-          .classList.add("active");
-        // Update CV panel class
-        const cvPanel = document.getElementById("cvPanel");
-        cvPanel.className = `cv-container template-${template}`;
-        // Save template preference
-        localStorage.setItem("selectedTemplate", template);
-        // Auto-save data
-        saveDataToLocalStorage();
-      }
+  currentTemplate = template;
+  // Update active template option
+  document.querySelectorAll(".template-option").forEach((option) => {
+    option.classList.remove("active");
+  });
+  document
+    .querySelector(`[data-template="${template}"]`)
+    .classList.add("active");
+  // Update CV panel class
+  const cvPanel = document.getElementById("cvPanel");
+  cvPanel.className = `cv-container template-${template}`;
+  // Auto-save data (template juga sudah tersimpan di cvData)
+  saveDataToLocalStorage();
+}
       function uploadFoto(event) {
         const reader = new FileReader();
         reader.onload = function () {
@@ -2881,170 +2913,193 @@
         localStorage.setItem("cvData", encryptedData);
       }
       function loadSavedData() {
-        // Load language preference
-        const savedLanguage = localStorage.getItem("cvLanguage");
-        if (savedLanguage) {
-          currentLanguage = savedLanguage;
-          document.getElementById("languageSelect").value = currentLanguage;
-        }
-        const encryptedData = localStorage.getItem("cvData");
-        if (!encryptedData) return;
-        try {
-          // Decrypt data
-          const bytes = CryptoJS.AES.decrypt(encryptedData, "cv-pro-secret");
-          const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-          // Load form values
-          document.getElementById("inputNama").value = decryptedData.nama || "";
-          document.getElementById("inputProfesi").value =
-            decryptedData.profesi || "";
-          document.getElementById("inputRingkasan").value =
-            decryptedData.ringkasan || "";
-          document.getElementById("inputPribadi").value =
-            decryptedData.pribadi || "";
-          document.getElementById("inputPribadi1").value =
-            decryptedData.pribadi1 || "";
-          document.getElementById("inputPribadi2").value =
-            decryptedData.pribadi2 || "";
-          document.getElementById("inputPribadi3").value =
-            decryptedData.pribadi3 || "";
-          document.getElementById("inputPribadi4").value =
-            decryptedData.pribadi4 || "";
-          // Load contact info
-          if (decryptedData.kontak) {
-            document.getElementById("inputEmail").value =
-              decryptedData.kontak.email || "";
-            document.getElementById("inputTelepon").value =
-              decryptedData.kontak.telepon || "";
-            document.getElementById("inputAlamat").value =
-              decryptedData.kontak.alamat || "";
-            document.getElementById("inputKota").value =
-              decryptedData.kontak.kota || "";
-            document.getElementById("inputKontakLain").value =
-              decryptedData.kontak.lain || "";
-          }
-          // Load social media
-          if (decryptedData.socialMedia) {
-            document.getElementById("inputLinkedIn").value =
-              decryptedData.socialMedia.linkedin || "";
-            document.getElementById("inputGitHub").value =
-              decryptedData.socialMedia.github || "";
-            document.getElementById("inputInstagram").value =
-              decryptedData.socialMedia.instagram || "";
-            document.getElementById("inputTwitter").value =
-              decryptedData.socialMedia.twitter || "";
-            document.getElementById("inputFacebook").value =
-              decryptedData.socialMedia.facebook || "";
-            document.getElementById("inputWebsite").value =
-              decryptedData.socialMedia.website || "";
-          }
-          // Load template
-          if (decryptedData.template) {
-            selectTemplate(decryptedData.template);
-          }
-          // Load language
-          if (decryptedData.language) {
-            currentLanguage = decryptedData.language;
-            document.getElementById("languageSelect").value = currentLanguage;
-            updateLanguage();
-          }
-          // Load colors
-          if (decryptedData.colors) {
-            document.getElementById("primaryColor").value =
-              decryptedData.colors.primary || "#212529";
-            document.getElementById("primaryColorText").value =
-              decryptedData.colors.primary || "#212529";
-            document.getElementById("secondaryColor").value =
-              decryptedData.colors.secondary || "#4361ee";
-            document.getElementById("secondaryColorText").value =
-              decryptedData.colors.secondary || "#4361ee";
-            document.getElementById("accentColor").value =
-              decryptedData.colors.accent || "#3a0ca3";
-            document.getElementById("accentColorText").value =
-              decryptedData.colors.accent || "#3a0ca3";
-            document.getElementById("lightColor").value =
-              decryptedData.colors.light || "#f8f9fa";
-            document.getElementById("lightColorText").value =
-              decryptedData.colors.light || "#f8f9fa";
-          }
-          // Load keahlian list
-          if (
-            decryptedData.keahlianList &&
-            decryptedData.keahlianList.length > 0
-          ) {
-            const container = document.getElementById("keahlianList");
-            container.innerHTML = "";
-            decryptedData.keahlianList.forEach((skill) => {
-              const wrapper = document.createElement("div");
-              wrapper.className = "dynamic-item";
-              // Input untuk nama keahlian
-              const skillInput = document.createElement("input");
-              skillInput.type = "text";
-              skillInput.placeholder = translations[currentLanguage].skillPlaceholder;
-              skillInput.className = "skill-name-input";
-              skillInput.value = skill.name || "";
-              // Input untuk persentase
-              const percentInput = document.createElement("input");
-              percentInput.type = "number";
-              percentInput.min = "0";
-              percentInput.max = "100";
-              percentInput.placeholder = translations[currentLanguage].skillPercentPlaceholder;
-              percentInput.className = "skill-percent-input";
-              percentInput.style.width = "80px";
-              percentInput.value = skill.percent || "";
-              // Tambahkan event listeners
-              skillInput.addEventListener("input", function () {
-                isDataChanged = true;
-                resetAutoSaveTimer();
-              });
-              percentInput.addEventListener("input", function () {
-                // Validasi input
-                if (this.value > 100) this.value = 100;
-                if (this.value < 0) this.value = 0;
-                isDataChanged = true;
-                resetAutoSaveTimer();
-              });
-              wrapper.appendChild(skillInput);
-              wrapper.appendChild(percentInput);
-              // Add remove button
-              const delBtn = document.createElement("button");
-              delBtn.className = "remove-item";
-              delBtn.innerHTML = '<i class="fas fa-times"></i>';
-              delBtn.onclick = function () {
-                container.removeChild(wrapper);
-                isDataChanged = true;
-                resetAutoSaveTimer();
-                saveDataToLocalStorage();
-              };
-              wrapper.appendChild(delBtn);
-              container.appendChild(wrapper);
-            });
-          } else {
-            // Tambahkan satu item kosong jika tidak ada data
-            tambahItemKeahlian();
-          }
-          // Load dynamic lists
-          loadDynamicList("softskillList", decryptedData.softskillList || [""]);
-          loadDynamicList(
-            "pendidikanList",
-            decryptedData.pendidikanList || [""]
-          );
-          loadDynamicList("hobiList", decryptedData.hobiList || [""]);
-          loadDynamicList(
-            "pengalamanList",
-            decryptedData.pengalamanList || [["", "", ""]],
-            "pengalaman"
-          );
-          // Load photo
-          if (localStorage.getItem("fotoProfil")) {
-            document.getElementById("fotoProfil").src =
-              localStorage.getItem("fotoProfil");
-          }
-          // Update CV
-          updateCV();
-        } catch (e) {
-          console.error("Error loading saved data:", e);
-        }
-      }
+  // Load language preference
+  const savedLanguage = localStorage.getItem("cvLanguage");
+  if (savedLanguage) {
+    currentLanguage = savedLanguage;
+    document.getElementById("languageSelect").value = currentLanguage;
+  }
+
+  const encryptedData = localStorage.getItem("cvData");
+  if (!encryptedData) return;
+
+  let decryptedData;
+  try {
+    // Coba asumsikan cvData adalah STRING terenkripsi (versi baru)
+    const bytes = CryptoJS.AES.decrypt(encryptedData, "cv-pro-secret");
+    const decryptedText = bytes.toString(CryptoJS.enc.Utf8);
+
+    if (decryptedText) {
+      // Berhasil didekripsi → parse JSON hasil decrypt
+      decryptedData = JSON.parse(decryptedText);
+    } else {
+      // Fallback: jika decrypt menghasilkan string kosong,
+      // coba anggap isinya JSON biasa (misal dari versi lama)
+      decryptedData = JSON.parse(encryptedData);
+    }
+  } catch (e) {
+    console.error("Error loading saved data:", e);
+    showNotification("error", "Format data import tidak dikenali.");
+    return;
+  }
+
+  // Load form values
+  document.getElementById("inputNama").value = decryptedData.nama || "";
+  document.getElementById("inputProfesi").value =
+    decryptedData.profesi || "";
+  document.getElementById("inputRingkasan").value =
+    decryptedData.ringkasan || "";
+  document.getElementById("inputPribadi").value =
+    decryptedData.pribadi || "";
+  document.getElementById("inputPribadi1").value =
+    decryptedData.pribadi1 || "";
+  document.getElementById("inputPribadi2").value =
+    decryptedData.pribadi2 || "";
+  document.getElementById("inputPribadi3").value =
+    decryptedData.pribadi3 || "";
+  document.getElementById("inputPribadi4").value =
+    decryptedData.pribadi4 || "";
+
+  // Load contact info
+  if (decryptedData.kontak) {
+    document.getElementById("inputEmail").value =
+      decryptedData.kontak.email || "";
+    document.getElementById("inputTelepon").value =
+      decryptedData.kontak.telepon || "";
+    document.getElementById("inputAlamat").value =
+      decryptedData.kontak.alamat || "";
+    document.getElementById("inputKota").value =
+      decryptedData.kontak.kota || "";
+    document.getElementById("inputKontakLain").value =
+      decryptedData.kontak.lain || "";
+  }
+
+  // Load social media
+  if (decryptedData.socialMedia) {
+    document.getElementById("inputLinkedIn").value =
+      decryptedData.socialMedia.linkedin || "";
+    document.getElementById("inputGitHub").value =
+      decryptedData.socialMedia.github || "";
+    document.getElementById("inputInstagram").value =
+      decryptedData.socialMedia.instagram || "";
+    document.getElementById("inputTwitter").value =
+      decryptedData.socialMedia.twitter || "";
+    document.getElementById("inputFacebook").value =
+      decryptedData.socialMedia.facebook || "";
+    document.getElementById("inputWebsite").value =
+      decryptedData.socialMedia.website || "";
+  }
+
+  // Load template
+  if (decryptedData.template) {
+    selectTemplate(decryptedData.template);
+  }
+
+  // Load language dari data (jika ada)
+  if (decryptedData.language) {
+    currentLanguage = decryptedData.language;
+    document.getElementById("languageSelect").value = currentLanguage;
+    updateLanguage();
+  }
+
+  // Load colors
+  if (decryptedData.colors) {
+    document.getElementById("primaryColor").value =
+      decryptedData.colors.primary || "#212529";
+    document.getElementById("primaryColorText").value =
+      decryptedData.colors.primary || "#212529";
+    document.getElementById("secondaryColor").value =
+      decryptedData.colors.secondary || "#4361ee";
+    document.getElementById("secondaryColorText").value =
+      decryptedData.colors.secondary || "#4361ee";
+    document.getElementById("accentColor").value =
+      decryptedData.colors.accent || "#3a0ca3";
+    document.getElementById("accentColorText").value =
+      decryptedData.colors.accent || "#3a0ca3";
+    document.getElementById("lightColor").value =
+      decryptedData.colors.light || "#f8f9fa";
+    document.getElementById("lightColorText").value =
+      decryptedData.colors.light || "#f8f9fa";
+  }
+
+  // Load keahlian list
+  if (decryptedData.keahlianList && decryptedData.keahlianList.length > 0) {
+    const container = document.getElementById("keahlianList");
+    container.innerHTML = "";
+    decryptedData.keahlianList.forEach((skill) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "dynamic-item";
+
+      const skillInput = document.createElement("input");
+      skillInput.type = "text";
+      skillInput.placeholder =
+        translations[currentLanguage].skillPlaceholder;
+      skillInput.className = "skill-name-input";
+      skillInput.value = skill.name || "";
+
+      const percentInput = document.createElement("input");
+      percentInput.type = "number";
+      percentInput.min = "0";
+      percentInput.max = "100";
+      percentInput.placeholder =
+        translations[currentLanguage].skillPercentPlaceholder;
+      percentInput.className = "skill-percent-input";
+      percentInput.style.width = "80px";
+      percentInput.value = skill.percent || "";
+
+      skillInput.addEventListener("input", function () {
+        isDataChanged = true;
+        resetAutoSaveTimer();
+      });
+      percentInput.addEventListener("input", function () {
+        if (this.value > 100) this.value = 100;
+        if (this.value < 0) this.value = 0;
+        isDataChanged = true;
+        resetAutoSaveTimer();
+      });
+
+      wrapper.appendChild(skillInput);
+      wrapper.appendChild(percentInput);
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "remove-item";
+      delBtn.innerHTML = '<i class="fas fa-times"></i>';
+      delBtn.onclick = function () {
+        container.removeChild(wrapper);
+        isDataChanged = true;
+        resetAutoSaveTimer();
+        saveDataToLocalStorage();
+      };
+      wrapper.appendChild(delBtn);
+      container.appendChild(wrapper);
+    });
+  } else {
+    // Tambahkan satu item kosong jika tidak ada data
+    tambahItemKeahlian();
+  }
+
+  // Load dynamic lists lain
+  loadDynamicList("softskillList", decryptedData.softskillList || [""]);
+  loadDynamicList(
+    "pendidikanList",
+    decryptedData.pendidikanList || [""]
+  );
+  loadDynamicList("hobiList", decryptedData.hobiList || [""]);
+  loadDynamicList(
+    "pengalamanList",
+    decryptedData.pengalamanList || [["", "", ""]],
+    "pengalaman"
+  );
+
+  // Load photo
+  if (localStorage.getItem("fotoProfil")) {
+    document.getElementById("fotoProfil").src =
+      localStorage.getItem("fotoProfil");
+  }
+
+  // Update CV tampilan
+  updateCV();
+}
       function loadDynamicList(idList, values, type = "") {
         const container = document.getElementById(idList);
         container.innerHTML = "";
@@ -3179,18 +3234,92 @@
           showNotification("error", "Error generating PDF. Please try again.");
         }
       }
-      function printCV() {
-        const printContent = document.getElementById("cvContent").innerHTML;
-        const originalContent = document.body.innerHTML;
-        document.body.innerHTML = `
-        <div style="padding:20px">
-          ${printContent}
-        </div>
-      `;
-        window.print();
-        document.body.innerHTML = originalContent;
-        location.reload();
+async function printCV() {
+  // Pastikan CV update dulu
+  updateCV();
+
+  showLoading();
+  showProgress(0);
+
+  try {
+    const cvContent = document.getElementById("cvContent");
+
+    window.scrollTo(0, 0);
+    updateProgress(30);
+
+    // Render ke canvas (sama seperti downloadPDF)
+    const canvas = await html2canvas(cvContent, {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      allowTaint: true,
+    });
+
+    updateProgress(70);
+
+    const imgData = canvas.toDataURL("image/png");
+
+    // Buka window baru untuk print gambar
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      // Popup diblokir
+      hideProgress();
+      hideLoading();
+      showNotification(
+        "error",
+        "Popup print diblokir browser. Izinkan popup untuk situs ini."
+      );
+      return;
+    }
+
+    printWindow.document.write(`
+      <html>
+        <head>
+          <title>Print CV</title>
+          <style>
+            html, body {
+              margin: 0;
+              padding: 0;
+            }
+            body {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            }
+            img {
+              width: 100%;
+              height: auto;
+            }
+          </style>
+        </head>
+        <body>
+          <img src="${imgData}" />
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+
+    // TUNGGU sampai konten di window baru selesai diload
+    printWindow.onload = function () {
+      try {
+        updateProgress(100);
+        printWindow.focus();
+        printWindow.print();
+        printWindow.close();
+      } finally {
+        setTimeout(() => {
+          hideProgress();
+          hideLoading();
+        }, 500);
       }
+    };
+  } catch (error) {
+    console.error("Error printing CV:", error);
+    hideProgress();
+    hideLoading();
+    showNotification("error", "Error saat print CV. Coba lagi.");
+  }
+}
       function resetData() {
         if (confirm(translations[currentLanguage].confirmReset)) {
           // Save current data before reset
@@ -3353,78 +3482,76 @@
         saveDataToLocalStorage();
       }
       function applyTextColors() {
-        // Get color values
-        const primaryColor = document.getElementById("primaryColor").value;
-        const secondaryColor = document.getElementById("secondaryColor").value;
-        const accentColor = document.getElementById("accentColor").value;
-        const lightColor = document.getElementById("lightColor").value;
-        // Update CSS custom properties
-        document.documentElement.style.setProperty(
-          "--text-color-primary",
-          primaryColor
-        );
-        document.documentElement.style.setProperty(
-          "--text-color-secondary",
-          secondaryColor
-        );
-        document.documentElement.style.setProperty(
-          "--text-color-accent",
-          accentColor
-        );
-        document.documentElement.style.setProperty(
-          "--text-color-light",
-          lightColor
-        );
-        // Update specific elements
-        const namaElement = document.getElementById("nama");
-        if (namaElement) {
-          namaElement.style.color = primaryColor;
-        }
-        const profesiElement = document.getElementById("profesi");
-        if (profesiElement) {
-          profesiElement.style.color = primaryColor;
-        }
-        // Update all h3 elements
-        const h3Elements = document.querySelectorAll("#cvContent h3");
-        h3Elements.forEach((h3) => {
-          h3.style.color = secondaryColor;
-        });
-        // Update timeline elements
-        const timelineDates = document.querySelectorAll(".timeline-date");
-        timelineDates.forEach((date) => {
-          date.style.color = secondaryColor;
-        });
-        const timelineItems = document.querySelectorAll(
-          ".timeline-item:before"
-        );
-        timelineItems.forEach((item) => {
-          item.style.borderColor = secondaryColor;
-        });
-        // Update social links hover
-        const socialLinks = document.querySelectorAll(".social-link");
-        socialLinks.forEach((link) => {
-          link.addEventListener("mouseenter", function () {
-            this.style.backgroundColor = secondaryColor;
-          });
-        });
-        // Update section titles
-        const sectionTitles = document.querySelectorAll(".section-title");
-        sectionTitles.forEach((title) => {
-          title.style.backgroundColor = secondaryColor;
-        });
-        // Update professional summary border
-        const professionalSummary = document.querySelector(
-          ".professional-summary"
-        );
-        if (professionalSummary) {
-          professionalSummary.style.borderLeftColor = secondaryColor;
-        }
-        // Update skill levels
-        const skillLevels = document.querySelectorAll(".skill-level");
-        skillLevels.forEach((level) => {
-          level.style.backgroundColor = lightColor;
-        });
-      }
+  // Get color values
+  const primaryColor = document.getElementById("primaryColor").value;
+  const secondaryColor = document.getElementById("secondaryColor").value;
+  const accentColor = document.getElementById("accentColor").value;
+  const lightColor = document.getElementById("lightColor").value;
+
+  // Update CSS custom properties
+  document.documentElement.style.setProperty(
+    "--text-color-primary",
+    primaryColor
+  );
+  document.documentElement.style.setProperty(
+    "--text-color-secondary",
+    secondaryColor
+  );
+  document.documentElement.style.setProperty(
+    "--text-color-accent",
+    accentColor
+  );
+  document.documentElement.style.setProperty(
+    "--text-color-light",
+    lightColor
+  );
+  document.documentElement.style.setProperty(
+    "--timeline-dot-color",
+    secondaryColor
+  );
+
+  // Update specific elements
+  const namaElement = document.getElementById("nama");
+  if (namaElement) {
+    namaElement.style.color = primaryColor;
+  }
+  const profesiElement = document.getElementById("profesi");
+  if (profesiElement) {
+    profesiElement.style.color = primaryColor;
+  }
+
+  // Update all h3 elements
+  const h3Elements = document.querySelectorAll("#cvContent h3");
+  h3Elements.forEach((h3) => {
+    h3.style.color = secondaryColor;
+  });
+
+  // Update timeline text (dot warna lewat CSS variable)
+  const timelineDates = document.querySelectorAll(".timeline-date");
+  timelineDates.forEach((date) => {
+    date.style.color = secondaryColor;
+  });
+
+  // Update section titles
+  const sectionTitles = document.querySelectorAll(".section-title");
+  sectionTitles.forEach((title) => {
+    title.style.backgroundColor = secondaryColor;
+  });
+
+  // Update professional summary border
+  const professionalSummary = document.querySelector(
+    ".professional-summary"
+  );
+  if (professionalSummary) {
+    professionalSummary.style.borderLeftColor = secondaryColor;
+  }
+
+  // Update skill levels
+  const skillLevels = document.querySelectorAll(".skill-level");
+  skillLevels.forEach((level) => {
+    level.style.backgroundColor = lightColor;
+  });
+}
       // Utility functions
       function sanitizeHTML(html) {
         const temp = document.createElement("div");
