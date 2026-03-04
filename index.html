@@ -7,8 +7,8 @@
       property="og:description"
       content="Platform pembuatan CV profesional dengan template premium dan fitur lengkap"
     />
-    <meta property="og:image" content="https://mrsoe.my.id/ADMIN/logo.png" />
-    <meta property="og:url" content="https://cv.mrsoe.my.id/" />
+    <meta property="og:image" content="#" />
+    <meta property="og:url" content="#" />
     <meta property="og:type" content="website" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -17,7 +17,7 @@
       name="twitter:description"
       content="Platform pembuatan CV profesional dengan template premium dan fitur lengkap"
     />
-    <meta name="twitter:image" content="https://mrsoe.my.id/ADMIN/logo.png" />
+    <meta name="twitter:image" content="#" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV Interaktif Pro</title>
@@ -36,6 +36,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <style>
       :root {
+        --cv-width: 794;
+        --cv-height: 1122;
         --primary-color: #0f1e54;
         --secondary-color: #4361ee;
         --accent-color: #3a0ca3;
@@ -56,6 +58,13 @@
         --text-color-dark: #212529;
         /* Warna elemen timeline */
         --timeline-dot-color: #4361ee;
+        --timeline-line-color: rgba(33, 37, 41, 0.2);
+        --left-text-color: #ffffff;
+        --left-muted-text-color: rgba(255, 255, 255, 0.82);
+        --left-chip-bg: rgba(255, 255, 255, 0.1);
+        --left-chip-bg-hover: rgba(255, 255, 255, 0.2);
+        --right-text-color: #212529;
+        --right-muted-text-color: #555555;
       }
 
       * {
@@ -68,6 +77,8 @@
         background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
         color: var(--dark-color);
         min-height: 100vh;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
       .container {
         display: flex;
@@ -118,6 +129,10 @@
         align-items: center;
         background: #f0f2f5;
       }
+      .cv-stage {
+        width: calc(var(--cv-width) * 1px);
+        height: calc(var(--cv-height) * 1px);
+      }
       .cv-container {
         width: 794px;
         height: 1122px;
@@ -126,6 +141,20 @@
         overflow: hidden;
         border-radius: 8px;
         position: relative;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      /* Keep all preview text adaptive and prevent overflow on mobile scale */
+      #cvContent .editable,
+      #cvContent .timeline-title,
+      #cvContent .timeline-subtitle,
+      #cvContent .timeline-content,
+      #cvContent .contact-item,
+      #cvContent .social-username,
+      #cvContent .skill-name span,
+      #cvContent .hobi-icon {
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
       .cv-inner {
         display: flex;
@@ -139,7 +168,7 @@
       .left {
         width: 35%;
         background: var(--primary-color);
-        color: white;
+        color: var(--left-text-color);
         position: relative;
         overflow-y: auto;
       }
@@ -155,6 +184,7 @@
       .right {
         width: 65%;
         background: white;
+        color: var(--right-text-color);
       }
       .photo {
         text-align: center;
@@ -198,7 +228,7 @@
         left: 0;
         width: 40px;
         height: 2px;
-        background: var(--text-color-secondary);
+        background: var(--text-color-accent);
       }
       .section {
         margin-bottom: 25px;
@@ -254,13 +284,13 @@
         align-items: center;
         margin-right: 15px;
         margin-bottom: 10px;
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--left-chip-bg);
         padding: 8px 12px;
         border-radius: 20px;
         transition: var(--transition);
       }
       .hobi-icon:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: var(--left-chip-bg-hover);
         transform: translateY(-2px);
       }
       .hobi-icon img {
@@ -620,7 +650,11 @@
       }
       .template-putih .left {
         background: #f8f9fa;
-        color: var(--dark-color);
+        --left-text-color: #212529;
+        --left-muted-text-color: rgba(33, 37, 41, 0.72);
+        --left-chip-bg: rgba(33, 37, 41, 0.08);
+        --left-chip-bg-hover: rgba(33, 37, 41, 0.16);
+        --timeline-line-color: rgba(33, 37, 41, 0.2);
       }
       .template-putih .section-title {
         background: #6c757d;
@@ -633,7 +667,9 @@
       }
       .template-gelap .right {
         background: #212529;
-        color: #f8f9fa;
+        --right-text-color: #f8f9fa;
+        --right-muted-text-color: rgba(248, 249, 250, 0.85);
+        --timeline-line-color: rgba(248, 249, 250, 0.3);
       }
       .template-gelap .section-title {
         background: #6c757d;
@@ -664,12 +700,60 @@
       }
       .template-minimalis .left {
         background: #ffffff;
-        color: var(--dark-color);
+        --left-text-color: #212529;
+        --left-muted-text-color: rgba(33, 37, 41, 0.72);
+        --left-chip-bg: rgba(33, 37, 41, 0.08);
+        --left-chip-bg-hover: rgba(33, 37, 41, 0.16);
+        --timeline-line-color: rgba(33, 37, 41, 0.2);
         border-right: 1px solid #e9ecef;
       }
       .template-minimalis .section-title {
         background: #e9ecef;
         color: var(--dark-color);
+      }
+      .template-ocean .left {
+        background: linear-gradient(160deg, #003049 0%, #1d3557 45%, #0a9396 100%);
+      }
+      .template-ocean .section-title {
+        background: linear-gradient(90deg, #003049 0%, #0a9396 100%);
+      }
+      .template-sunset .left {
+        background: linear-gradient(135deg, #ff7b54 0%, #ffb26b 100%);
+      }
+      .template-sunset .section-title {
+        background: #ff7b54;
+      }
+      .template-noir .cv-container {
+        background: #1f1f1f;
+      }
+      .template-noir .left {
+        background: #2a2a2a;
+      }
+      .template-noir .right {
+        background: #1f1f1f;
+        --right-text-color: #f8f9fa;
+        --right-muted-text-color: rgba(248, 249, 250, 0.85);
+        --timeline-line-color: rgba(248, 249, 250, 0.3);
+      }
+      .template-noir .section-title {
+        background: #b08968;
+      }
+      .template-sand .left {
+        background: #f4e9d8;
+        --left-text-color: #3b2f2f;
+        --left-muted-text-color: rgba(59, 47, 47, 0.72);
+        --left-chip-bg: rgba(59, 47, 47, 0.1);
+        --left-chip-bg-hover: rgba(59, 47, 47, 0.18);
+        --timeline-line-color: rgba(59, 47, 47, 0.2);
+      }
+      .template-sand .section-title {
+        background: #a47148;
+      }
+      .template-aqua .left {
+        background: linear-gradient(135deg, #006d77 0%, #83c5be 100%);
+      }
+      .template-aqua .section-title {
+        background: #006d77;
       }
       /* Responsive Design */
       @media (max-width: 1200px) {
@@ -732,33 +816,45 @@
           flex-direction: column;
         }
 }*/
-/* Tampilan khusus HP: CV tetap layout laptop, tapi diperkecil */
-@media (max-width: 768px) {
-  body {
-    overflow-x: auto;
-    background: #f0f2f5;
-  }
-
+/* Responsive split layout */
+@media (max-width: 992px) {
   .container {
-    justify-content: center;
+    flex-direction: column;
   }
-
-  /* Sembunyikan panel form di HP (opsional) */
-  .form-panel {
-    display: none;
-  }
-
+  .form-panel,
   .cv-panel {
     width: 100%;
-    padding: 10px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
   }
+  .form-panel {
+    position: relative;
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .cv-panel {
+    padding: 12px;
+    align-items: flex-start;
+  }
+}
 
-  .cv-container {
-    transform: scale(0.75);
-    transform-origin: top center;
+@media (max-width: 768px) {
+  .form-panel {
+    padding: 16px;
+  }
+  .cv-panel {
+    padding: 10px;
+    overflow-x: auto;
+    overflow-y: auto;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .cv-stage {
+    transform: scale(var(--mobile-cv-scale, 1));
+    transform-origin: top left;
+  }
+  .btn-group {
+    flex-direction: column;
   }
 }
 
@@ -808,11 +904,16 @@
     margin: 0;
   }
 
+  .cv-stage {
+    width: 794px !important;
+    height: 1122px !important;
+    transform: none !important;
+  }
+
   .cv-container {
     margin: 0 auto;
     box-shadow: none;
-    transform: scale(0.9);
-    transform-origin: top center;
+    transform: none;
     page-break-inside: avoid;
   }
 }
@@ -873,13 +974,13 @@
       }
       .skill-progress {
         height: 6px;
-        background: rgba(255, 255, 255, 0.2);
+        background: var(--left-muted-text-color);
         border-radius: 3px;
         overflow: hidden;
       }
       .skill-level {
         height: 100%;
-        background: white;
+        background: var(--left-text-color);
         border-radius: 3px;
         transition: width 1s ease;
       }
@@ -896,7 +997,7 @@
         left: 0;
         height: 100%;
         width: 2px;
-        background: rgba(255, 255, 255, 0.3);
+        background: var(--timeline-line-color);
       }
       .timeline-item {
         position: relative;
@@ -931,7 +1032,8 @@
       .timeline-subtitle {
         font-style: italic;
         margin-bottom: 4px;
-        color: rgba(255, 255, 255, 0.8);
+        color: var(--text-color-secondary);
+        opacity: 0.9;
         font-size: 0.9rem;
       }
       .timeline-content {
@@ -948,16 +1050,16 @@
       .social-link {
         display: flex;
         align-items: center;
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--left-chip-bg);
         padding: 8px 12px;
         border-radius: 20px;
         transition: var(--transition);
         text-decoration: none;
-        color: white;
+        color: var(--left-text-color);
         font-size: 0.9rem;
       }
       .social-link:hover {
-        background: var(--text-color-secondary);
+        background: var(--text-color-accent);
         transform: translateY(-3px);
       }
       .social-link i {
@@ -983,7 +1085,11 @@
         margin-right: 10px;
         width: 20px;
         text-align: center;
-        color: rgba(255, 255, 255, 0.8);
+        color: var(--left-muted-text-color);
+      }
+      .contact-item a {
+        color: inherit;
+        text-decoration: none;
       }
       /* Custom scrollbar */
       ::-webkit-scrollbar {
@@ -1099,24 +1205,60 @@
         border-radius: 4px;
         font-style: italic;
         line-height: 1.6;
-        color: #555;
-        max-height: 120px;
-        overflow-y: auto;
+        color: var(--right-muted-text-color);
+        max-height: none;
+        overflow: visible;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-wrap: anywhere;
       }
-      /* Custom scrollbar untuk professional summary */
-      .professional-summary::-webkit-scrollbar {
-        width: 6px;
+      .summary-font-control {
+        margin-top: 10px;
       }
-      .professional-summary::-webkit-scrollbar-track {
-        background: rgba(0, 0, 0, 0.05);
-        border-radius: 3px;
+      .summary-font-control .control-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
       }
-      .professional-summary::-webkit-scrollbar-thumb {
-        background: rgba(67, 97, 238, 0.3);
-        border-radius: 3px;
+      .summary-font-control input[type="range"] {
+        flex: 1;
       }
-      .professional-summary::-webkit-scrollbar-thumb:hover {
-        background: rgba(67, 97, 238, 0.5);
+      .summary-font-control input[type="number"] {
+        width: 90px;
+      }
+      .font-control-group {
+        margin-top: 10px;
+      }
+      .font-group-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .font-group-header label {
+        margin-bottom: 0;
+      }
+      .toggle-font-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+      .font-control-item {
+        margin-bottom: 10px;
+      }
+      .font-control-item:last-child {
+        margin-bottom: 0;
+      }
+      .font-control-item .control-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .font-control-item input[type="range"] {
+        flex: 1;
+      }
+      .font-control-item input[type="number"] {
+        width: 90px;
       }
       /* Skills container - diubah agar tampil full tanpa batas */
       #kemampuanContainer {
@@ -1361,6 +1503,80 @@
                 "
               ></div>
               <div class="template-name" id="templateMinimalist">Minimalis</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="ocean"
+              onclick="selectTemplate('ocean')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    #003049 0%,
+                    #1d3557 50%,
+                    #0a9396 100%
+                  );
+                "
+              ></div>
+              <div class="template-name" id="templateOcean">Biru Laut</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="sunset"
+              onclick="selectTemplate('sunset')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(135deg, #ff7b54 0%, #ffb26b 100%);
+                "
+              ></div>
+              <div class="template-name" id="templateSunset">Senja Coral</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="noir"
+              onclick="selectTemplate('noir')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(
+                    to right,
+                    #1f1f1f 35%,
+                    #2a2a2a 35%
+                  );
+                "
+              ></div>
+              <div class="template-name" id="templateNoir">Noir Emas</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="sand"
+              onclick="selectTemplate('sand')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(to right, #f4e9d8 35%, #fffaf0 35%);
+                "
+              ></div>
+              <div class="template-name" id="templateSand">Pasir Hangat</div>
+            </div>
+            <div
+              class="template-option"
+              data-template="aqua"
+              onclick="selectTemplate('aqua')"
+            >
+              <div
+                class="template-preview"
+                style="
+                  background: linear-gradient(135deg, #006d77 0%, #83c5be 100%);
+                "
+              ></div>
+              <div class="template-name" id="templateAqua">Aqua Mint</div>
             </div>
           </div>
           <div class="scroll-indicator" id="scrollIndicator">
@@ -1611,6 +1827,157 @@
             id="inputRingkasan"
             placeholder="Jelaskan secara singkat pengalaman, keahlian, dan tujuan karir Anda (maksimal 3-4 kalimat)"
           ></textarea>
+          <label for="inputRingkasanAlign" id="ringkasanAlignLabel"
+            >Perataan Ringkasan</label
+          >
+          <select id="inputRingkasanAlign">
+            <option value="left" id="ringkasanAlignLeft">Rata Kiri</option>
+            <option value="center" id="ringkasanAlignCenter">Tengah</option>
+            <option value="justify" id="ringkasanAlignJustify">
+              Rata Kanan-Kiri
+            </option>
+          </select>
+          <div class="summary-font-control">
+            <label for="inputRingkasanFontSize" id="ringkasanFontSizeLabel"
+              >Ukuran Font Ringkasan</label
+            >
+            <div class="control-row">
+              <input
+                type="range"
+                id="inputRingkasanFontSize"
+                min="12"
+                max="24"
+                value="16"
+              />
+              <input
+                type="number"
+                id="inputRingkasanFontSizeNumber"
+                min="12"
+                max="24"
+                value="16"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="font-group-header">
+            <label id="sectionFontSizeLabel">Ukuran Font Bagian Kiri</label>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm toggle-font-btn"
+              id="leftFontToggle"
+              onclick="toggleLeftFontControls()"
+            >
+              Sembunyikan
+            </button>
+          </div>
+          <div class="font-control-group" id="leftFontControls">
+            <div class="font-control-item">
+              <label for="inputContactFontSize" id="contactFontSizeLabel"
+                >Ukuran Font Kontak</label
+              >
+              <div class="control-row">
+                <input
+                  type="range"
+                  id="inputContactFontSize"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+                <input
+                  type="number"
+                  id="inputContactFontSizeNumber"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+              </div>
+            </div>
+            <div class="font-control-item">
+              <label for="inputSocialFontSize" id="socialFontSizeLabel"
+                >Ukuran Font Media Sosial</label
+              >
+              <div class="control-row">
+                <input
+                  type="range"
+                  id="inputSocialFontSize"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+                <input
+                  type="number"
+                  id="inputSocialFontSizeNumber"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+              </div>
+            </div>
+            <div class="font-control-item">
+              <label for="inputPersonalFontSize" id="personalFontSizeLabel"
+                >Ukuran Font Data Pribadi</label
+              >
+              <div class="control-row">
+                <input
+                  type="range"
+                  id="inputPersonalFontSize"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+                <input
+                  type="number"
+                  id="inputPersonalFontSizeNumber"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+              </div>
+            </div>
+            <div class="font-control-item">
+              <label for="inputSkillFontSize" id="skillFontSizeLabel"
+                >Ukuran Font Keahlian</label
+              >
+              <div class="control-row">
+                <input
+                  type="range"
+                  id="inputSkillFontSize"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+                <input
+                  type="number"
+                  id="inputSkillFontSizeNumber"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+              </div>
+            </div>
+            <div class="font-control-item">
+              <label for="inputSoftSkillFontSize" id="softSkillFontSizeLabel"
+                >Ukuran Font Soft Skills</label
+              >
+              <div class="control-row">
+                <input
+                  type="range"
+                  id="inputSoftSkillFontSize"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+                <input
+                  type="number"
+                  id="inputSoftSkillFontSizeNumber"
+                  min="10"
+                  max="24"
+                  value="14"
+                />
+              </div>
+            </div>
+          </div>
         </div>
         <div class="form-group">
           <label id="kontakLabel">Kontak</label>
@@ -1861,8 +2228,9 @@
         </div>
       </div>
       <div class="cv-panel">
-        <div class="cv-container template-default" id="cvPanel">
-          <div class="cv-inner" id="cvContent">
+        <div class="cv-stage" id="cvStage">
+          <div class="cv-container template-default" id="cvPanel">
+            <div class="cv-inner" id="cvContent">
             <div class="left">
               <div class="photo">
                 <img
@@ -1924,6 +2292,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </div>
     <script>
@@ -1932,6 +2301,7 @@
       let isDataChanged = false;
       let previousData = null;
       let autoSaveTimer = null;
+      let livePreviewTimer = null;
       let currentTemplate = "default";
       // Language translations
       const translations = {
@@ -1946,11 +2316,29 @@
           templateModern: "Modern",
           templateCreative: "Kreatif",
           templateMinimalist: "Minimalis",
+          templateOcean: "Biru Laut",
+          templateSunset: "Senja Coral",
+          templateNoir: "Noir Emas",
+          templateSand: "Pasir Hangat",
+          templateAqua: "Aqua Mint",
           photoLabel: "Foto Profil",
           dragText: "Seret & lepas foto di sini atau klik untuk mengunggah",
           namaLabel: "Nama",
           profesiLabel: "Profesi/Jabatan",
           ringkasanLabel: "Ringkasan Profesional",
+          ringkasanAlignLabel: "Perataan Ringkasan",
+          ringkasanAlignLeft: "Rata Kiri",
+          ringkasanAlignCenter: "Tengah",
+          ringkasanAlignJustify: "Rata Kanan-Kiri",
+          ringkasanFontSizeLabel: "Ukuran Font Ringkasan",
+          sectionFontSizeLabel: "Ukuran Font Bagian Kiri",
+          contactFontSizeLabel: "Ukuran Font Kontak",
+          socialFontSizeLabel: "Ukuran Font Media Sosial",
+          personalFontSizeLabel: "Ukuran Font Data Pribadi",
+          skillFontSizeLabel: "Ukuran Font Keahlian",
+          softSkillFontSizeLabel: "Ukuran Font Soft Skills",
+          leftFontToggleShow: "Tampilkan",
+          leftFontToggleHide: "Sembunyikan",
           kontakLabel: "Kontak",
           mediaSosialLabel: "Media Sosial",
           dataPribadiLabel: "Data Pribadi",
@@ -2026,11 +2414,29 @@
           templateModern: "Modern",
           templateCreative: "Creative",
           templateMinimalist: "Minimalist",
+          templateOcean: "Ocean Blue",
+          templateSunset: "Sunset Coral",
+          templateNoir: "Noir Gold",
+          templateSand: "Warm Sand",
+          templateAqua: "Aqua Mint",
           photoLabel: "Profile Photo",
           dragText: "Drag & drop photo here or click to upload",
           namaLabel: "Name",
           profesiLabel: "Profession/Title",
           ringkasanLabel: "Professional Summary",
+          ringkasanAlignLabel: "Summary Alignment",
+          ringkasanAlignLeft: "Align Left",
+          ringkasanAlignCenter: "Center",
+          ringkasanAlignJustify: "Justify",
+          ringkasanFontSizeLabel: "Summary Font Size",
+          sectionFontSizeLabel: "Left Section Font Size",
+          contactFontSizeLabel: "Contact Font Size",
+          socialFontSizeLabel: "Social Media Font Size",
+          personalFontSizeLabel: "Personal Data Font Size",
+          skillFontSizeLabel: "Skills Font Size",
+          softSkillFontSizeLabel: "Soft Skills Font Size",
+          leftFontToggleShow: "Show",
+          leftFontToggleHide: "Hide",
           kontakLabel: "Contact",
           mediaSosialLabel: "Social Media",
           dataPribadiLabel: "Personal Data",
@@ -2105,6 +2511,12 @@
         updateLanguage();
         checkScrollable();
         setupColorPickers();
+        setupSummaryFontControls();
+        setupLeftSectionFontControls();
+        setupLeftFontToggle();
+        updateMobilePreviewScale();
+        window.addEventListener("resize", updateMobilePreviewScale);
+        window.addEventListener("orientationchange", updateMobilePreviewScale);
       });
       function initializeApp() {
         // Add default items to dynamic lists
@@ -2129,21 +2541,18 @@
         setupAutoSave();
       }
       function setupEventListeners() {
-        // Add event listeners to all form inputs
-        document
-          .querySelectorAll(
-            ".form-panel input, .form-panel textarea, .form-panel select"
-          )
-          .forEach((element) => {
-            element.addEventListener("input", function () {
-              isDataChanged = true;
-              resetAutoSaveTimer();
-            });
-            element.addEventListener("change", function () {
-              isDataChanged = true;
-              resetAutoSaveTimer();
-            });
-          });
+        // Delegate listeners supaya input dinamis juga ikut terdeteksi
+        const formPanel = document.querySelector(".form-panel");
+        formPanel.addEventListener("input", function () {
+          isDataChanged = true;
+          resetAutoSaveTimer();
+          scheduleLivePreviewUpdate();
+        });
+        formPanel.addEventListener("change", function () {
+          isDataChanged = true;
+          resetAutoSaveTimer();
+          scheduleLivePreviewUpdate();
+        });
         // Add beforeunload event listener
         window.addEventListener("beforeunload", function (event) {
           if (isDataChanged) {
@@ -2157,6 +2566,39 @@
         templateOptions.addEventListener("scroll", function () {
           checkScrollable();
         });
+      }
+      function updateMobilePreviewScale() {
+        const stage = document.getElementById("cvStage");
+        const panel = document.querySelector(".cv-panel");
+        if (!stage || !panel) return;
+
+        const cvWidth = 794;
+        const cvHeight = 1122;
+        const isMobile = window.innerWidth <= 768;
+
+        if (!isMobile) {
+          stage.style.removeProperty("--mobile-cv-scale");
+          stage.style.height = `${cvHeight}px`;
+          return;
+        }
+
+        const panelStyles = window.getComputedStyle(panel);
+        const panelPaddingLeft = parseFloat(panelStyles.paddingLeft) || 0;
+        const panelPaddingRight = parseFloat(panelStyles.paddingRight) || 0;
+        const availableWidth =
+          panel.clientWidth - panelPaddingLeft - panelPaddingRight;
+
+        const scale = Math.min(1, Math.max(0.25, availableWidth / cvWidth));
+        stage.style.setProperty("--mobile-cv-scale", String(scale));
+        stage.style.height = `${cvHeight * scale}px`;
+      }
+      function scheduleLivePreviewUpdate() {
+        if (livePreviewTimer) {
+          clearTimeout(livePreviewTimer);
+        }
+        livePreviewTimer = setTimeout(function () {
+          updateCV({ silent: true, save: false });
+        }, 120);
       }
       function checkScrollable() {
         const templateOptions = document.getElementById("templateOptions");
@@ -2227,6 +2669,88 @@
             autoSaveData();
           }
         }, 30000);
+      }
+      function setupSummaryFontControls() {
+        const rangeInput = document.getElementById("inputRingkasanFontSize");
+        const numberInput = document.getElementById(
+          "inputRingkasanFontSizeNumber"
+        );
+        if (!rangeInput || !numberInput) return;
+
+        const syncValue = (value) => {
+          const parsed = parseInt(value, 10);
+          const safeValue = Number.isNaN(parsed)
+            ? 16
+            : Math.min(24, Math.max(12, parsed));
+          rangeInput.value = safeValue;
+          numberInput.value = safeValue;
+          scheduleLivePreviewUpdate();
+        };
+
+        rangeInput.addEventListener("input", function () {
+          syncValue(this.value);
+        });
+        numberInput.addEventListener("input", function () {
+          syncValue(this.value);
+        });
+      }
+      function setupLeftSectionFontControls() {
+        const controls = [
+          ["inputContactFontSize", "inputContactFontSizeNumber"],
+          ["inputSocialFontSize", "inputSocialFontSizeNumber"],
+          ["inputPersonalFontSize", "inputPersonalFontSizeNumber"],
+          ["inputSkillFontSize", "inputSkillFontSizeNumber"],
+          ["inputSoftSkillFontSize", "inputSoftSkillFontSizeNumber"],
+        ];
+
+        controls.forEach(([rangeId, numberId]) => {
+          const rangeInput = document.getElementById(rangeId);
+          const numberInput = document.getElementById(numberId);
+          if (!rangeInput || !numberInput) return;
+
+          const syncValue = (value) => {
+            const parsed = parseInt(value, 10);
+            const safeValue = Number.isNaN(parsed)
+              ? 14
+              : Math.min(24, Math.max(10, parsed));
+            rangeInput.value = safeValue;
+            numberInput.value = safeValue;
+            scheduleLivePreviewUpdate();
+          };
+
+          rangeInput.addEventListener("input", function () {
+            syncValue(this.value);
+          });
+          numberInput.addEventListener("input", function () {
+            syncValue(this.value);
+          });
+        });
+      }
+      function updateLeftFontToggleLabel(isOpen) {
+        const toggleButton = document.getElementById("leftFontToggle");
+        if (!toggleButton) return;
+        const lang = translations[currentLanguage] || translations.id;
+        toggleButton.textContent = isOpen
+          ? lang.leftFontToggleHide
+          : lang.leftFontToggleShow;
+      }
+      function setLeftFontControlsOpen(isOpen) {
+        const controls = document.getElementById("leftFontControls");
+        if (!controls) return;
+        controls.hidden = !isOpen;
+        updateLeftFontToggleLabel(isOpen);
+      }
+      function setupLeftFontToggle() {
+        const savedState = localStorage.getItem("leftFontControlsOpen");
+        const isOpen = savedState !== "0";
+        setLeftFontControlsOpen(isOpen);
+      }
+      function toggleLeftFontControls() {
+        const controls = document.getElementById("leftFontControls");
+        if (!controls) return;
+        const isOpen = controls.hidden;
+        setLeftFontControlsOpen(isOpen);
+        localStorage.setItem("leftFontControlsOpen", isOpen ? "1" : "0");
       }
       function resetAutoSaveTimer() {
         if (autoSaveTimer) {
@@ -2310,6 +2834,8 @@
         });
         // Update body class for language-specific styles
         document.body.className = `lang-${currentLanguage}`;
+        const controls = document.getElementById("leftFontControls");
+        updateLeftFontToggleLabel(controls ? !controls.hidden : true);
       }
       function selectTemplate(template) {
   currentTemplate = template;
@@ -2323,6 +2849,10 @@
   // Update CV panel class
   const cvPanel = document.getElementById("cvPanel");
   cvPanel.className = `cv-container template-${template}`;
+  // Re-apply text colors immediately based on selected template
+  applyTextColors();
+  // Refresh preview instantly without notification popup
+  updateCV({ silent: true, save: false });
   // Auto-save data (template juga sudah tersimpan di cvData)
   saveDataToLocalStorage();
 }
@@ -2369,12 +2899,14 @@
           isDataChanged = true;
           resetAutoSaveTimer();
           saveDataToLocalStorage();
+          updateCV({ silent: true, save: false });
         };
         wrapper.appendChild(delBtn);
         container.appendChild(wrapper);
         isDataChanged = true;
         resetAutoSaveTimer();
         saveDataToLocalStorage();
+        scheduleLivePreviewUpdate();
       }
       function tambahItemKeahlian() {
         const container = document.getElementById("keahlianList");
@@ -2416,12 +2948,14 @@
           isDataChanged = true;
           resetAutoSaveTimer();
           saveDataToLocalStorage();
+          updateCV({ silent: true, save: false });
         };
         wrapper.appendChild(delBtn);
         container.appendChild(wrapper);
         isDataChanged = true;
         resetAutoSaveTimer();
         saveDataToLocalStorage();
+        scheduleLivePreviewUpdate();
       }
       function truncateText(text, maxLength) {
         if (!text) return "";
@@ -2433,12 +2967,42 @@
         }
         return truncated;
       }
-      function updateCV() {
-        showProgress(30);
+      function updateCV(options = {}) {
+        const { silent = false, save = true } = options;
+        if (!silent) {
+          showProgress(30);
+        }
         // Get form values
         const nama = document.getElementById("inputNama").value;
         const profesi = document.getElementById("inputProfesi").value;
         const ringkasan = document.getElementById("inputRingkasan").value;
+        const ringkasanAlign = document.getElementById(
+          "inputRingkasanAlign"
+        ).value;
+        const ringkasanFontSize = parseInt(
+          document.getElementById("inputRingkasanFontSize").value,
+          10
+        );
+        const contactFontSize = parseInt(
+          document.getElementById("inputContactFontSize").value,
+          10
+        );
+        const socialFontSize = parseInt(
+          document.getElementById("inputSocialFontSize").value,
+          10
+        );
+        const personalFontSize = parseInt(
+          document.getElementById("inputPersonalFontSize").value,
+          10
+        );
+        const skillFontSize = parseInt(
+          document.getElementById("inputSkillFontSize").value,
+          10
+        );
+        const softSkillFontSize = parseInt(
+          document.getElementById("inputSoftSkillFontSize").value,
+          10
+        );
         const pribadi = document.getElementById("inputPribadi").value;
         const pribadi1 = document.getElementById("inputPribadi1").value;
         const pribadi2 = document.getElementById("inputPribadi2").value;
@@ -2470,6 +3034,13 @@
         document.getElementById("ringkasanProfesi").innerHTML = sanitizeHTML(
           truncatedRingkasan
         ).replace(/\n/g, "<br>");
+        document.getElementById("ringkasanProfesi").style.textAlign =
+          ringkasanAlign || "left";
+        document.getElementById("ringkasanProfesi").style.fontSize = `${
+          Number.isNaN(ringkasanFontSize)
+            ? 16
+            : Math.min(24, Math.max(12, ringkasanFontSize))
+        }px`;
         // Update data pribadi
         document.getElementById("dataPribadi").innerHTML = sanitizeHTML(
           pribadi
@@ -2504,19 +3075,64 @@
         updateExperience();
         // Update hobbies
         updateHobbies();
+        const safeContactFontSize = Number.isNaN(contactFontSize)
+          ? 14
+          : Math.min(24, Math.max(10, contactFontSize));
+        const safeSocialFontSize = Number.isNaN(socialFontSize)
+          ? 14
+          : Math.min(24, Math.max(10, socialFontSize));
+        const safePersonalFontSize = Number.isNaN(personalFontSize)
+          ? 14
+          : Math.min(24, Math.max(10, personalFontSize));
+        const safeSkillFontSize = Number.isNaN(skillFontSize)
+          ? 14
+          : Math.min(24, Math.max(10, skillFontSize));
+        const safeSoftSkillFontSize = Number.isNaN(softSkillFontSize)
+          ? 14
+          : Math.min(24, Math.max(10, softSkillFontSize));
+
+        document.getElementById("contactInfo").style.fontSize = `${safeContactFontSize}px`;
+        document.querySelectorAll("#contactInfo .contact-item").forEach((item) => {
+          item.style.fontSize = `${safeContactFontSize}px`;
+        });
+        document.getElementById("socialLinks").style.fontSize = `${safeSocialFontSize}px`;
+        document.querySelectorAll("#socialLinks .social-link").forEach((item) => {
+          item.style.fontSize = `${safeSocialFontSize}px`;
+        });
+        document.getElementById("dataPribadiContainer").style.fontSize = `${safePersonalFontSize}px`;
+        document
+          .querySelectorAll("#dataPribadiContainer .editable")
+          .forEach((item) => {
+            item.style.fontSize = `${safePersonalFontSize}px`;
+          });
+        document.getElementById("kemampuanContainer").style.fontSize = `${safeSkillFontSize}px`;
+        document.querySelectorAll("#kemampuanContainer .skill-name").forEach((item) => {
+          item.style.fontSize = `${safeSkillFontSize}px`;
+        });
+        document.getElementById("softskillContainer").style.fontSize =
+          `${safeSoftSkillFontSize}px`;
+        document
+          .querySelectorAll("#softskillContainer .hobi-icon")
+          .forEach((item) => {
+            item.style.fontSize = `${safeSoftSkillFontSize}px`;
+          });
         // Apply text colors
         applyTextColors();
         // Save data
-        saveDataToLocalStorage();
-        showProgress(100);
-        setTimeout(() => {
-          hideProgress();
-          showNotification(
-            "success",
-            translations[currentLanguage].notificationSuccess
-          );
-        }, 500);
-        isDataChanged = false;
+        if (save) {
+          saveDataToLocalStorage();
+        }
+        if (!silent) {
+          showProgress(100);
+          setTimeout(() => {
+            hideProgress();
+            showNotification(
+              "success",
+              translations[currentLanguage].notificationSuccess
+            );
+          }, 500);
+          isDataChanged = false;
+        }
       }
       function updateContactInfo(kontak) {
         const container = document.getElementById("contactInfo");
@@ -2539,19 +3155,14 @@
             if (field.key === "email") {
               item.innerHTML = `
               <i class="${field.icon}"></i>
-              <a href="mailto:${
-                kontak[field.key]
-              }" style="color: white; text-decoration: none;">${value}</a>
+              <a href="mailto:${kontak[field.key]}">${value}</a>
             `;
             }
             // Create tel link for phone
             else if (field.key === "telepon") {
               item.innerHTML = `
               <i class="${field.icon}"></i>
-              <a href="tel:${kontak[field.key].replace(
-                /\s+/g,
-                ""
-              )}" style="color: white; text-decoration: none;">${value}</a>
+              <a href="tel:${kontak[field.key].replace(/\s+/g, "")}">${value}</a>
             `;
             }
             // Regular text for other fields
@@ -2880,6 +3491,30 @@
           nama: document.getElementById("inputNama").value,
           profesi: document.getElementById("inputProfesi").value,
           ringkasan: document.getElementById("inputRingkasan").value,
+          ringkasanAlign:
+            document.getElementById("inputRingkasanAlign").value || "left",
+          ringkasanFontSize:
+            parseInt(document.getElementById("inputRingkasanFontSize").value, 10) ||
+            16,
+          sectionFontSizes: {
+            contact:
+              parseInt(document.getElementById("inputContactFontSize").value, 10) ||
+              14,
+            social:
+              parseInt(document.getElementById("inputSocialFontSize").value, 10) ||
+              14,
+            personal:
+              parseInt(document.getElementById("inputPersonalFontSize").value, 10) ||
+              14,
+            skill:
+              parseInt(document.getElementById("inputSkillFontSize").value, 10) ||
+              14,
+            softSkill:
+              parseInt(
+                document.getElementById("inputSoftSkillFontSize").value,
+                10
+              ) || 14,
+          },
           kontak: {
             email: document.getElementById("inputEmail").value,
             telepon: document.getElementById("inputTelepon").value,
@@ -2979,6 +3614,37 @@
     decryptedData.profesi || "";
   document.getElementById("inputRingkasan").value =
     decryptedData.ringkasan || "";
+  document.getElementById("inputRingkasanAlign").value =
+    decryptedData.ringkasanAlign || "left";
+  const savedRingkasanFontSize = parseInt(decryptedData.ringkasanFontSize, 10);
+  const ringkasanFontSize = Number.isNaN(savedRingkasanFontSize)
+    ? 16
+    : Math.min(24, Math.max(12, savedRingkasanFontSize));
+  document.getElementById("inputRingkasanFontSize").value = ringkasanFontSize;
+  document.getElementById("inputRingkasanFontSizeNumber").value =
+    ringkasanFontSize;
+  const sectionFontSizes = decryptedData.sectionFontSizes || {};
+  const clampSectionFont = (value) => {
+    const parsed = parseInt(value, 10);
+    return Number.isNaN(parsed) ? 14 : Math.min(24, Math.max(10, parsed));
+  };
+  const contactFontSize = clampSectionFont(sectionFontSizes.contact);
+  const socialFontSize = clampSectionFont(sectionFontSizes.social);
+  const personalFontSize = clampSectionFont(sectionFontSizes.personal);
+  const skillFontSize = clampSectionFont(sectionFontSizes.skill);
+  const softSkillFontSize = clampSectionFont(sectionFontSizes.softSkill);
+  document.getElementById("inputContactFontSize").value = contactFontSize;
+  document.getElementById("inputContactFontSizeNumber").value = contactFontSize;
+  document.getElementById("inputSocialFontSize").value = socialFontSize;
+  document.getElementById("inputSocialFontSizeNumber").value = socialFontSize;
+  document.getElementById("inputPersonalFontSize").value = personalFontSize;
+  document.getElementById("inputPersonalFontSizeNumber").value =
+    personalFontSize;
+  document.getElementById("inputSkillFontSize").value = skillFontSize;
+  document.getElementById("inputSkillFontSizeNumber").value = skillFontSize;
+  document.getElementById("inputSoftSkillFontSize").value = softSkillFontSize;
+  document.getElementById("inputSoftSkillFontSizeNumber").value =
+    softSkillFontSize;
   document.getElementById("inputPribadi").value =
     decryptedData.pribadi || "";
   document.getElementById("inputPribadi1").value =
@@ -3099,6 +3765,7 @@
         isDataChanged = true;
         resetAutoSaveTimer();
         saveDataToLocalStorage();
+        updateCV({ silent: true, save: false });
       };
       wrapper.appendChild(delBtn);
       container.appendChild(wrapper);
@@ -3127,8 +3794,8 @@
       localStorage.getItem("fotoProfil");
   }
 
-  // Update CV tampilan
-  updateCV();
+  // Update CV tampilan tanpa notifikasi
+  updateCV({ silent: true });
 }
       function loadDynamicList(idList, values, type = "") {
         const container = document.getElementById(idList);
@@ -3167,6 +3834,7 @@
               isDataChanged = true;
               resetAutoSaveTimer();
               saveDataToLocalStorage();
+              updateCV({ silent: true, save: false });
             };
             wrapper.appendChild(delBtn);
             container.appendChild(wrapper);
@@ -3203,6 +3871,7 @@
               isDataChanged = true;
               resetAutoSaveTimer();
               saveDataToLocalStorage();
+              updateCV({ silent: true, save: false });
             };
             wrapper.appendChild(delBtn);
             container.appendChild(wrapper);
@@ -3392,6 +4061,18 @@ async function printCV() {
           document.getElementById("accentColorText").value = "#3a0ca3";
           document.getElementById("lightColor").value = "#f8f9fa";
           document.getElementById("lightColorText").value = "#f8f9fa";
+          document.getElementById("inputRingkasanFontSize").value = "16";
+          document.getElementById("inputRingkasanFontSizeNumber").value = "16";
+          document.getElementById("inputContactFontSize").value = "14";
+          document.getElementById("inputContactFontSizeNumber").value = "14";
+          document.getElementById("inputSocialFontSize").value = "14";
+          document.getElementById("inputSocialFontSizeNumber").value = "14";
+          document.getElementById("inputPersonalFontSize").value = "14";
+          document.getElementById("inputPersonalFontSizeNumber").value = "14";
+          document.getElementById("inputSkillFontSize").value = "14";
+          document.getElementById("inputSkillFontSizeNumber").value = "14";
+          document.getElementById("inputSoftSkillFontSize").value = "14";
+          document.getElementById("inputSoftSkillFontSizeNumber").value = "14";
           // Re-initialize default items
           tambahItem("softskillList", [""]);
           tambahItem("pendidikanList", [""]);
@@ -3505,6 +4186,56 @@ async function printCV() {
         // Simple validation for hex color
         return /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(color);
       }
+      function normalizeHex(color) {
+        if (!isValidColor(color)) return "#000000";
+        if (color.length === 4) {
+          return (
+            "#" +
+            color[1] +
+            color[1] +
+            color[2] +
+            color[2] +
+            color[3] +
+            color[3]
+          ).toLowerCase();
+        }
+        return color.toLowerCase();
+      }
+      function hexToRgb(color) {
+        const hex = normalizeHex(color).replace("#", "");
+        return {
+          r: parseInt(hex.substring(0, 2), 16),
+          g: parseInt(hex.substring(2, 4), 16),
+          b: parseInt(hex.substring(4, 6), 16),
+        };
+      }
+      function getRelativeLuminance(color) {
+        const { r, g, b } = hexToRgb(color);
+        const toLinear = (value) => {
+          const channel = value / 255;
+          return channel <= 0.03928
+            ? channel / 12.92
+            : Math.pow((channel + 0.055) / 1.055, 2.4);
+        };
+        const lr = toLinear(r);
+        const lg = toLinear(g);
+        const lb = toLinear(b);
+        return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+      }
+      function getContrastRatio(colorA, colorB) {
+        const l1 = getRelativeLuminance(colorA);
+        const l2 = getRelativeLuminance(colorB);
+        const lighter = Math.max(l1, l2);
+        const darker = Math.min(l1, l2);
+        return (lighter + 0.05) / (darker + 0.05);
+      }
+      function pickReadableColor(color, backgroundColor, fallbackColor, minRatio = 3) {
+        const ratio = getContrastRatio(color, backgroundColor);
+        return ratio >= minRatio ? color : fallbackColor;
+      }
+      function isLightColor(color) {
+        return getRelativeLuminance(color) > 0.5;
+      }
       function setColorPreset(colorId, colorValue) {
         document.getElementById(colorId).value = colorValue;
         document.getElementById(colorId + "Text").value = colorValue;
@@ -3512,74 +4243,95 @@ async function printCV() {
         saveDataToLocalStorage();
       }
       function applyTextColors() {
-  // Get color values
-  const primaryColor = document.getElementById("primaryColor").value;
-  const secondaryColor = document.getElementById("secondaryColor").value;
-  const accentColor = document.getElementById("accentColor").value;
-  const lightColor = document.getElementById("lightColor").value;
+  // Get user color values
+  const primaryColor = normalizeHex(document.getElementById("primaryColor").value);
+  const secondaryColor = normalizeHex(document.getElementById("secondaryColor").value);
+  const accentColor = normalizeHex(document.getElementById("accentColor").value);
+  const lightColor = normalizeHex(document.getElementById("lightColor").value);
+
+  // Background references per template for contrast checking
+  const darkRightTemplates = ["gelap", "noir"];
+  const rightBackground = darkRightTemplates.includes(currentTemplate)
+    ? (currentTemplate === "noir" ? "#1f1f1f" : "#212529")
+    : "#ffffff";
+  const leftBackgroundMap = {
+    putih: "#f8f9fa",
+    minimalis: "#ffffff",
+    gelap: "#343a40",
+    merah: "#b71c1c",
+    hijau: "#2e7d32",
+    modern: "#2575fc",
+    kreatif: "#f5576c",
+    ocean: "#1d3557",
+    sunset: "#ff7b54",
+    noir: "#2a2a2a",
+    sand: "#f4e9d8",
+    aqua: "#006d77",
+    default: "#0f1e54",
+  };
+  const leftBackground = leftBackgroundMap[currentTemplate] || leftBackgroundMap.default;
+
+  // Keep text readable on every template
+  const safePrimary = pickReadableColor(
+    primaryColor,
+    rightBackground,
+    darkRightTemplates.includes(currentTemplate) ? "#f8f9fa" : "#212529",
+    1.2
+  );
+  const safeSecondary = pickReadableColor(
+    secondaryColor,
+    rightBackground,
+    secondaryColor,
+    1.2
+  );
+  const safeLight = pickReadableColor(lightColor, leftBackground, lightColor, 1.15);
 
   // Update CSS custom properties
-  document.documentElement.style.setProperty(
-    "--text-color-primary",
-    primaryColor
-  );
-  document.documentElement.style.setProperty(
-    "--text-color-secondary",
-    secondaryColor
-  );
-  document.documentElement.style.setProperty(
-    "--text-color-accent",
-    accentColor
-  );
-  document.documentElement.style.setProperty(
-    "--text-color-light",
-    lightColor
-  );
-  document.documentElement.style.setProperty(
-    "--timeline-dot-color",
-    secondaryColor
-  );
+  document.documentElement.style.setProperty("--text-color-primary", safePrimary);
+  document.documentElement.style.setProperty("--text-color-secondary", safeSecondary);
+  document.documentElement.style.setProperty("--text-color-accent", accentColor);
+  document.documentElement.style.setProperty("--text-color-light", safeLight);
+  document.documentElement.style.setProperty("--timeline-dot-color", accentColor);
 
   // Update specific elements
   const namaElement = document.getElementById("nama");
   if (namaElement) {
-    namaElement.style.color = primaryColor;
+    namaElement.style.color = safePrimary;
   }
   const profesiElement = document.getElementById("profesi");
   if (profesiElement) {
-    profesiElement.style.color = primaryColor;
+    profesiElement.style.color = safePrimary;
   }
 
   // Update all h3 elements
   const h3Elements = document.querySelectorAll("#cvContent h3");
   h3Elements.forEach((h3) => {
-    h3.style.color = secondaryColor;
+    h3.style.color = safeSecondary;
   });
 
   // Update timeline text (dot warna lewat CSS variable)
   const timelineDates = document.querySelectorAll(".timeline-date");
   timelineDates.forEach((date) => {
-    date.style.color = secondaryColor;
+    date.style.color = safeSecondary;
   });
 
   // Update section titles
   const sectionTitles = document.querySelectorAll(".section-title");
   sectionTitles.forEach((title) => {
-    title.style.backgroundColor = secondaryColor;
+    title.style.backgroundColor = safeSecondary;
+    title.style.color = isLightColor(safeSecondary) ? "#212529" : "#ffffff";
   });
 
   // Update professional summary border
-  const professionalSummary = document.querySelector(
-    ".professional-summary"
-  );
+  const professionalSummary = document.querySelector(".professional-summary");
   if (professionalSummary) {
-    professionalSummary.style.borderLeftColor = secondaryColor;
+    professionalSummary.style.borderLeftColor = safeSecondary;
   }
 
   // Update skill levels
   const skillLevels = document.querySelectorAll(".skill-level");
   skillLevels.forEach((level) => {
-    level.style.backgroundColor = lightColor;
+    level.style.backgroundColor = safeLight;
   });
 }
       // Utility functions
